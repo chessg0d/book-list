@@ -8,89 +8,163 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317181A'/%3E%3Cpath d='M9 8h14M9 14h14M9 20h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#17181A;--soft:#55585E;--line:#E3E5E8;--edge:#8B8F96;--blue:#1D4ED8}
+:root{--ink:#0D0E12;--soft:#5D6068;--bg:#F5F5F7;--card:#fff;--line:#ECECEF;--accent:#3B3BE0}
 *{box-sizing:border-box}
-html{font-size:17px;-webkit-text-size-adjust:100%}
-html.big{font-size:21px}
-body{margin:0;background:#fff;color:var(--ink);font:400 1rem/1.45 Inter,system-ui,sans-serif}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+html.big{font-size:19.5px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 'Atkinson Hyperlegible Next',Verdana,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
-button,select,label{cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
-.wrap{max-width:70.5rem;margin:0 auto;padding:2.6rem 1.4rem 3.3rem}
-.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1.4rem}
-h1{margin:0;font-size:2.1rem;font-weight:600;line-height:1.15;letter-spacing:-.025em}
-.link{min-height:44px;padding:0;border:0;background:none;color:var(--blue);font-weight:500}
-#big{color:var(--soft);font-weight:400;text-decoration:underline;text-underline-offset:4px}
-#q{width:100%;height:3.3rem;margin:1rem 0 1.65rem;padding:0 1.05rem;font-size:1.06rem;border:1px solid var(--edge);border-radius:10px;background:#fff}
-.cols{display:flex;align-items:flex-start;gap:3.3rem}
-aside{flex:0 0 15.8rem}
-fieldset{margin:0 0 1.5rem;padding:0;border:0;min-width:0}
-legend{padding:0;margin-bottom:.25rem;font-weight:600}
-.grp{margin:.6rem 0 .1rem;font-size:.83rem;color:var(--soft)}
-.opt{display:flex;align-items:center;gap:.6rem;min-height:36px;font-size:.94rem}
-.opt input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--blue)}
-.opt span:nth-child(2){flex:1;min-width:0}
-.opt .n{font-size:.83rem;color:var(--soft);font-variant-numeric:tabular-nums}
-.opt:hover,.book:hover b{color:var(--blue)}
+.wrap{max-width:78rem;margin:0 auto;padding:4rem 2rem 5rem}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+h1{margin:0;font-size:clamp(2.6rem,6vw,4.25rem);font-weight:600;line-height:1;letter-spacing:-.045em}
+.lede{margin:.9rem 0 0;font-size:1.2rem;color:var(--soft)}
+#big{flex:none;min-height:44px;padding:0 1.1rem;border-radius:99px;background:var(--card);font-weight:500;box-shadow:0 1px 2px #0000000f}
+.search{position:relative;margin:2.2rem 0 2.8rem}
+.search svg{position:absolute;left:1.4rem;top:50%;margin-top:-11px;color:var(--soft);pointer-events:none}
+#q{width:100%;height:4.1rem;padding:0 1.4rem 0 3.7rem;font-size:1.2rem;border:0;border-radius:1.2rem;background:var(--card);box-shadow:0 1px 2px #0000000a,0 10px 30px #0000000d}
+#q::placeholder{color:var(--soft)}
+.cols{display:flex;align-items:flex-start;gap:3rem}
+aside{flex:0 0 17rem;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding:4px;margin:-4px;scrollbar-width:thin}
+.f{margin-bottom:1.8rem}
+.f h2{margin:0 0 .7rem;font-size:1rem;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.pill{min-height:40px;padding:0 .95rem;border-radius:99px;background:var(--card);font-size:.94rem;font-weight:500;box-shadow:0 1px 2px #0000000f;transition:background .15s,color .15s}
+.pill .n{display:none}
+.grp{margin:1.1rem 0 .25rem;padding-left:.8rem;font-size:.88rem;color:var(--soft)}
+.g{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;min-height:38px;padding:.2rem .8rem;border-radius:.7rem;text-align:left;font-weight:500;transition:background .15s}
+.g .n{font-size:.88rem;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
+.g:hover{background:#E8E8EC}
+.pill:hover{background:#E8E8EC}
+.on,.on:hover{background:var(--ink);color:#fff}
+.on .n{color:#C9CAD0}
+.none{opacity:.45}
 main{flex:1;min-width:0}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;margin-bottom:1.65rem}
-.bar>div{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1rem}
-#count{margin:0;font-size:1.18rem;font-weight:600}
-.sort{display:flex;align-items:center;gap:.6rem;color:var(--soft)}
-select{height:44px;padding:0 .6rem;border:1px solid var(--edge);border-radius:8px;background:#fff;color:var(--ink);font-weight:500}
-section{margin-bottom:1.8rem}
-h2{margin:0 0 .2rem;font-size:1.3rem;font-weight:600;letter-spacing:-.015em;line-height:1.3}
-h2 span{font-size:.94rem;font-weight:400;letter-spacing:0;color:var(--soft)}
-table{width:100%;table-layout:fixed;border-collapse:collapse}
-th{padding:.5rem 0;border-bottom:1px solid var(--ink);text-align:left;font-size:.83rem;font-weight:500;color:var(--soft)}
-th:nth-child(1){width:64%}th:nth-child(2){width:22%}
-td{padding:.7rem 0;border-bottom:1px solid var(--line);vertical-align:top}
-td:nth-child(1){padding:0}
-th:nth-child(2),td:nth-child(2){padding-left:.7rem}
-th:nth-child(3),td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
-.book{display:block;width:100%;padding:.7rem 0;border:0;background:none;text-align:left;overflow-wrap:anywhere}
-.book b{display:block;font-weight:500}
-.book span{display:block;font-size:.88rem;color:var(--soft)}
-.strong{font-weight:600}
-.facts{padding-bottom:1rem;font-size:.94rem}
-.facts p{margin:0 0 .35rem;text-wrap:pretty}
-.facts i{font-style:normal;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.2rem;margin-bottom:1.6rem}
+.bar>div{display:flex;align-items:center;gap:1rem}
+#count{margin:0;font-size:1.1rem;font-weight:600}
+#clear{min-height:44px;color:var(--accent);font-weight:500}
+select{appearance:none;-webkit-appearance:none;height:44px;padding:0 2.6rem 0 1.1rem;border:0;border-radius:99px;font-weight:500;box-shadow:0 1px 2px #0000000f;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235D6068' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 1.05rem center}
+section{margin-bottom:3rem}
+section>h2{display:flex;align-items:baseline;gap:.6rem;margin:0 0 1rem;font-size:1.9rem;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+section>h2 span{font-size:1.05rem;font-weight:400;letter-spacing:0;color:var(--soft)}
+ul{list-style:none;margin:0;padding:0;border-radius:1.3rem;background:var(--card);overflow:hidden;box-shadow:0 1px 2px #0000000a,0 8px 24px #00000008}
+li+li{border-top:1px solid var(--line)}
+.book{display:flex;align-items:center;gap:1.5rem;width:100%;padding:1.15rem 1.5rem;text-align:left;transition:background .15s}
+.book:hover{background:#FAFAFB}
+.book:focus-visible{outline-offset:-3px;border-radius:1.3rem}
+.name{flex:1;min-width:0;overflow-wrap:anywhere}
+.name b{display:block;font-size:1.3rem;font-weight:600;line-height:1.25;letter-spacing:-.02em;text-wrap:pretty}
+.name em{display:block;margin-top:.15rem;font-style:normal;font-size:1.02rem;line-height:1.4;text-wrap:pretty}
+.name span{display:block;margin-top:.25rem;color:var(--soft)}
+.meta{flex:none;display:flex;align-items:center;gap:1.1rem;font-variant-numeric:tabular-nums}
+.price{min-width:6.6rem;text-align:right;color:var(--soft)}
+.price i{display:inline-block;padding:.25rem .75rem;border-radius:99px;font-style:normal;font-weight:600}
+.p1 i{background:#FFE3A3;color:#4A3000}.p2 i{background:#D6F2E0;color:#0B4A2A}
+.star{display:flex;align-items:center;gap:.35rem;min-width:3.7rem;font-weight:600}
+.star svg{color:#E09A00}
+.chev{color:#8A8D96;transition:transform .2s}
+[aria-expanded=true] .chev{transform:rotate(180deg)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:1rem 2rem;margin:0;padding:.2rem 1.5rem 1.6rem}
+dt{font-size:.9rem;color:var(--soft)}
+dd{margin:.1rem 0 0;text-wrap:pretty}
+.wide{grid-column:1/-1;max-width:44rem}
+.empty{padding:3rem 1.5rem;border-radius:1.3rem;background:var(--card);text-align:center;font-size:1.1rem}
 .more{display:flex;flex-wrap:wrap;gap:.7rem}
-.more button{min-height:48px;padding:0 1.3rem;border:1px solid var(--edge);border-radius:10px;background:#fff;font-weight:500}
-.more button:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
-.note{max-width:40rem;margin:2rem 0 0;font-size:.88rem;color:var(--soft);text-wrap:pretty}
+.more button{min-height:50px;padding:0 1.6rem;border-radius:99px;background:var(--card);font-weight:600;box-shadow:0 1px 2px #0000000f}
+.more button:first-child{background:var(--ink);color:#fff}
+.note{max-width:42rem;margin:2.5rem 0 0;font-size:.94rem;color:var(--soft);text-wrap:pretty}
 #fbtn{display:none}
-@media (max-width:860px){
-.wrap{padding:1.6rem 1.1rem 3rem}
-.cols{flex-direction:column;align-items:stretch;gap:1.4rem}
-aside{display:none;flex:none}aside.show{display:block}
-.opt{min-height:44px}
-#q{margin-bottom:1.1rem}
-#fbtn{display:block;min-height:48px;border:1px solid var(--edge);border-radius:10px;background:#fff;font-weight:600}
+@media (max-width:900px){
+.wrap{padding:2.2rem 1.1rem 3.5rem}
+.search{margin:1.6rem 0 1rem}
+.cols{flex-direction:column;align-items:stretch;gap:1.5rem}
+aside{display:none;position:static;max-height:none;flex:none}aside.show{display:block}
+.g,.pill{min-height:44px}
+#fbtn{display:block;min-height:52px;border-radius:1.2rem;background:var(--ink);color:#fff;font-weight:600}
 }
-@media print{aside,#fbtn,#q,#big,.more,.sort,#clear{display:none!important}tr{break-inside:avoid}}
+@media (max-width:620px){
+.book{flex-wrap:wrap;gap:.6rem;padding:1.05rem 1.15rem;position:relative}
+.name{flex:1 1 100%;padding-right:2rem}
+.price{min-width:0;text-align:left}
+.chev{position:absolute;right:1.1rem;top:1.3rem}
+dl{padding:0 1.15rem 1.3rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{aside,#fbtn,.search,#big,.more,select,#clear,.chev{display:none!important}body{background:#fff}li{break-inside:avoid}}
+
+/* Low vision: large type, near-black text, thick outlines, big targets */
+:root{--ink:#000;--soft:#2B2D33;--line:#B9BCC4;--accent:#1A2FC4}
+html{font-size:21px}html.big{font-size:27px}
+:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.wrap{max-width:72rem;padding:2.6rem 1.6rem 4rem}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;letter-spacing:-.03em}
+.lede{font-size:1.15rem}
+#big,.pill,select,#q,.more button{border:2px solid #000;box-shadow:none}
+#big{min-height:60px;font-weight:600}
+.search{margin:1.6rem 0 2rem}
+.search svg{color:#000}
+#q{height:3.6rem;font-size:1.2rem;border-width:3px;border-radius:.9rem}
+.cols{gap:2.2rem}
+aside{position:static;max-height:none;overflow:visible;flex-basis:16.5rem}
+.f h2{font-size:1.2rem;font-weight:700}
+.pill{min-height:56px;font-size:1rem;font-weight:600}
+.grp{padding-left:0;font-size:1rem;font-weight:700;color:#000}
+.g{justify-content:flex-start;min-height:56px;padding:.3rem .5rem;font-size:1rem;line-height:1.25}
+.g .n{margin-left:auto;font-size:1rem}
+.g::before{content:"";flex:none;width:28px;height:28px;border:3px solid #000;border-radius:7px;background:#fff}
+.g.on::before{border-color:#fff;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11.5l4.5 4.5 9-10'/%3E%3C/svg%3E")}
+.on .n{color:#fff}
+.none{opacity:1;color:#5D6068}.none .n{color:#5D6068}.none::before{border-color:#8A8D96}.pill.none{border-color:#8A8D96}
+#count{font-size:1.25rem;font-weight:700}
+#clear{min-height:56px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+select{height:60px;font-weight:600}
+section>h2{font-size:1.85rem;font-weight:700}
+section>h2 span{font-size:1.15rem}
+ul{border:2px solid #000;box-shadow:none}
+.book,.book:hover{align-items:flex-start;padding:1.15rem 1.3rem}
+.name b{font-size:1.42rem;font-weight:700;line-height:1.22;letter-spacing:-.01em}
+.name em{font-size:1.1rem;font-weight:500}
+.name>span{font-size:1.05rem}
+.name .meta{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:.55rem;font-size:1.05rem;color:#000}
+.name .meta span{margin:0}
+.name .meta .star{display:flex}.name .meta span{color:#000}
+.price{min-width:0;color:#000;font-weight:600}
+.p1 i,.p2 i{color:#000;font-weight:700}
+.p3 i,.p4 i{padding:.25rem 0}
+.star svg{color:#A35F00;width:1.1rem;height:1.1rem}
+.chev{flex:none;width:1.7rem;height:1.7rem;color:#000}
+dl{gap:.9rem 1.6rem;padding:.2rem 1.3rem 1.4rem;font-size:1.05rem}
+dt{font-size:1rem;font-weight:700;color:#000}
+.more button{min-height:64px;font-size:1.05rem}
+.note{font-size:1rem}
+@media (max-width:1050px){.wrap{padding:1.8rem 1rem 3rem}.search{margin:1.3rem 0 1rem}.cols{flex-direction:column;align-items:stretch;gap:1.3rem}aside{display:none;flex:none}aside.show{display:block}#fbtn{display:block;min-height:64px;padding:.4rem 1rem;border-radius:.9rem;background:#000;color:#fff;font-size:1.05rem;font-weight:700}}
+@media (max-width:620px){html{font-size:20px}html.big{font-size:25px}.top{flex-wrap:wrap}.name{padding-right:0}.book,.book:hover{flex-wrap:nowrap;gap:.5rem;padding:1rem .9rem}.chev{position:static}dl{padding:0 .9rem 1.2rem}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="top"><h1>The Book List</h1><button type="button" class="link" id="big">Bigger text</button></div>
-<input id="q" type="search" aria-label="Search by title or author" placeholder="Search by title or author" autocomplete="off">
+<div class="top"><div><h1>The Book List</h1><p class="lede">500 books from the shelves, sorted by genre.</p></div><button type="button" id="big">Even bigger text</button></div>
+<div class="search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5 19 19"/></svg>
+<input id="q" type="search" aria-label="Search by title or author" placeholder="Title or author" autocomplete="off"></div>
 </header>
 <div class="cols">
 <button type="button" id="fbtn" aria-expanded="false" aria-controls="filters"></button>
 <aside id="filters" aria-label="Filters"></aside>
 <main>
 <div class="bar">
-<div><p id="count" aria-live="polite"></p><button type="button" class="link" id="clear" hidden>Clear filters</button></div>
-<label class="sort">Sort by <select id="sort"><option value="genre">Genre</option><option value="title">Title</option><option value="price">Price, high to low</option><option value="rating">Rating, high to low</option></select></label>
+<div><p id="count" aria-live="polite"></p><button type="button" id="clear" hidden>Clear all</button></div>
+<select id="sort" aria-label="Sort by"><option value="genre">By genre</option><option value="title">By title</option><option value="price">Highest price first</option><option value="rating">Best rated first</option></select>
 </div>
 <div id="list"></div>
 <div class="more" id="more"><button type="button" id="next"></button><button type="button" id="all">Show all</button></div>
-<p class="note">Read from photos of the shelves, so books in back rows aren't here. Prices are rough guesses for used copies in good condition. Ratings are Goodreads averages out of 5, from 2017. Words in [brackets] were hidden in the photo and filled in.</p>
+<p class="note">Read from photos of the shelves, so books in back rows aren't here. Prices are rough guesses for used copies in good condition. Ratings are Goodreads averages out of 5, from 2017.</p>
 </main>
 </div>
 </div>
@@ -121,37 +195,65 @@ const SORTS = {
 };
 const STEP = 50;
 const FILTERS = [
-  ['genre', 'Genre', DATA.genres],
   ['price', 'Price guess', [['', PRICES]]],
-  ['band', 'Rating', [['', RATINGS]]]
+  ['band', 'Reader rating', [['', RATINGS]]],
+  ['genre', 'Genre', DATA.genres]
 ];
 const picks = { genre: new Set(), price: new Set(), band: new Set() };
 let limit = STEP, open = null;
 
-$('filters').innerHTML = FILTERS.map(([kind, name, groups]) => `<fieldset><legend>${name}</legend>` + groups.map(([g, items]) =>
-  (g ? `<p class="grp">${esc(g)}</p>` : '') + items.map(([id, label]) =>
-    `<label class="opt"><input type="checkbox" data-kind="${kind}" data-id="${id}"><span>${esc(label)}</span><span class="n"></span></label>`).join('')).join('') + '</fieldset>').join('');
-const boxes = [...document.querySelectorAll('#filters input')];
+$('filters').innerHTML = FILTERS.map(([kind, name, groups]) => `<div class="f" role="group" aria-label="${name}"><h2>${name}</h2>` + groups.map(([g, items]) => {
+  const btns = items.map(([id, label]) => `<button type="button" class="${kind === 'genre' ? 'g' : 'pill'}" data-kind="${kind}" data-id="${id}"><span>${esc(label)}</span><span class="n"></span></button>`).join('');
+  return kind === 'genre' ? `<p class="grp">${esc(g)}</p>${btns}` : `<div class="pills">${btns}</div>`;
+}).join('') + '</div>').join('');
+const boxes = [...document.querySelectorAll('#filters button')];
+
+// Split each printed title into a clear name, a subtitle and leftover notes.
+const bare = (s) => s.replace(/[\[\]]/g, '').replace(/\s+/g, ' ').trim();
+const lift = (s, keep) => {
+  const m = s.match(/^(.*\S)\s*\(([^()]*)\)$/);
+  return m && !(keep && keep.test(m[2])) ? [m[1], m[2]] : [s, ''];
+};
+BOOKS.forEach((b) => {
+  const [t, n1] = lift(b.title, /^(Year|Vol)/), [a, n2] = lift(b.author);
+  const cutAt = t.indexOf(': ');
+  b.name = bare(cutAt > 0 ? t.slice(0, cutAt) : t);
+  b.subtitle = cutAt > 0 ? bare(t.slice(cutAt + 2)) : '';
+  b.by = bare(a);
+  b.notes = [n1, n2].filter(Boolean).map((x) => x[0].toUpperCase() + x.slice(1)).join('. ');
+  b.filled = /\[/.test(b.title);
+});
 
 const words = () => plain($('q').value).split(/\s+/).filter(Boolean);
 const match = (b, w, skip) => w.every((x) => b.find.includes(x)) && Object.keys(picks).every((k) => k === skip || !picks[k].size || picks[k].has(String(b[k])));
 
+// Books that share a main title keep the whole title, so they can be told apart.
+const subs = {};
+BOOKS.forEach((b) => (subs[b.name] = subs[b.name] || new Set()).add(b.subtitle));
+BOOKS.forEach((b) => { if (b.subtitle && subs[b.name].size > 1) b.full = b.name + ': ' + b.subtitle; });
+BOOKS.forEach((b) => { if (b.full) { b.name = b.full; b.subtitle = ''; } });
+
 function facts(b) {
   const f = [], shelf = DATA.shelves[b.shelf];
-  if (b.price === 1) f.push(['Worth checking', DATA.groups[b.group][1]]);
-  else if (b.est) f.push(['Price guess', b.est]);
-  if (b.hidden) f.push(['Partly hidden', 'check this one on the shelf']);
-  if (b.count) f.push(['Rating', b.avg.toFixed(2) + ' from ' + b.count.toLocaleString('en-US') + (b.count === 1 ? ' reader' : ' readers')]);
+  if (b.price === 1) f.push(['Worth checking', DATA.groups[b.group][1], 1]);
+  else if (b.est) f.push(['Price guess', b.est[0].toUpperCase() + b.est.slice(1), 1]);
+  if (b.hidden) f.push(['Partly hidden in the photo', 'Check this one on the shelf.']);
+  else if (b.filled) f.push(['Printed title', b.title + '. The part in brackets was hidden in the photo and filled in.', 1]);
+  if (b.notes) f.push(['Note', b.notes, 1]);
+  f.push(['Where it is', shelf.name], [shelf.photos.length > 1 ? 'Photos' : 'Photo', shelf.photos.map((p) => 'IMG_' + p).join(', ')]);
+  if (b.count) f.push(['Reader rating', b.avg.toFixed(2) + ' from ' + b.count.toLocaleString('en-US') + (b.count === 1 ? ' reader' : ' readers')]);
   if ($('sort').value !== 'genre') f.push(['Genre', GENRE[b.genre]]);
-  f.push(['Number on the list', b.n], ['On the shelf', shelf.name + ', photo ' + shelf.photos.map((p) => 'IMG_' + p).join(', ')]);
-  return '<div class="facts">' + f.map(([k, v]) => `<p><i>${k}:</i> ${esc(v)}</p>`).join('') + '</div>';
+  f.push(['Number on the list', b.n]);
+  return '<dl>' + f.map(([k, v, w]) => `<div${w ? ' class="wide"' : ''}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>';
 }
+const STAR = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z"/></svg>';
+const CHEV = '<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg>';
 function row(b) {
-  const sub = b.author || ($('sort').value === 'genre' ? '' : GENRE[b.genre]);
-  return `<tr><td><button type="button" class="book" data-n="${b.n}" aria-expanded="${open === b.n}"><b>${esc(b.title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</button>${open === b.n ? facts(b) : ''}</td>` +
-    `<td${b.price === 1 || b.price === 2 ? ' class="strong"' : ''}>${b.price ? PRICE[b.price] : '–'}</td><td>${b.rating ? b.rating.toFixed(2) : '–'}</td></tr>`;
+  const by = b.by || ($('sort').value === 'genre' ? '' : GENRE[b.genre]);
+  return `<li><button type="button" class="book" data-n="${b.n}" aria-expanded="${open === b.n}"><span class="name"><b>${esc(b.name)}</b>${b.subtitle ? `<em>${esc(b.subtitle)}</em>` : ''}${by ? `<span>${esc(by)}</span>` : ''}` +
+    `<span class="meta">${b.price ? `<span class="price p${b.price}"><i>${b.price === 1 ? 'Check this one first' : PRICE[b.price]}</i></span>` : ''}${b.rating ? `<span class="star">${STAR}${b.rating.toFixed(2)} out of 5</span>` : ''}</span></span>${CHEV}</button>${open === b.n ? facts(b) : ''}</li>`;
 }
-const table = (list) => `<table><thead><tr><th scope="col">Book</th><th scope="col">Price guess</th><th scope="col">Rating</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table>`;
+const table = (list) => `<ul>${list.map(row).join('')}</ul>`;
 
 function draw() {
   const w = words(), list = BOOKS.filter((b) => match(b, w)).sort(SORTS[$('sort').value]);
@@ -160,15 +262,18 @@ function draw() {
   const pools = Object.fromEntries(Object.keys(picks).map((k) => [k, BOOKS.filter((b) => match(b, w, k))]));
   boxes.forEach((x) => {
     const { kind, id } = x.dataset;
-    x.checked = picks[kind].has(id);
-    x.parentNode.lastChild.textContent = pools[kind].filter((b) => String(b[kind]) === id).length;
+    const on = picks[kind].has(id), n = pools[kind].filter((b) => String(b[kind]) === id).length;
+    x.setAttribute('aria-pressed', on);
+    x.classList.toggle('on', on);
+    x.classList.toggle('none', !on && !n);
+    x.lastChild.textContent = n;
   });
   $('count').textContent = list.length + (list.length === 1 ? ' book' : ' books');
   $('clear').hidden = !picked && !$('q').value;
   const showing = $('filters').classList.contains('show');
   $('fbtn').textContent = showing ? 'Show the books' : picked ? `Filters (${picked})` : 'Filter by genre, price or rating';
   $('fbtn').setAttribute('aria-expanded', showing);
-  $('list').innerHTML = !list.length ? "<p>No books match. Try fewer filters, or just the author's last name.</p>"
+  $('list').innerHTML = !list.length ? "<p class=\"empty\">No books match. Try fewer filters, or just the author's last name.</p>"
     : $('sort').value !== 'genre' ? table(shown)
     : GENRES.map(([id, name]) => {
         const mine = shown.filter((b) => b.genre === id);
@@ -181,9 +286,11 @@ const reset = () => { limit = STEP; open = null; draw(); };
 
 $('q').addEventListener('input', reset);
 $('sort').addEventListener('change', reset);
-$('filters').addEventListener('change', (e) => {
-  const { kind, id } = e.target.dataset;
-  e.target.checked ? picks[kind].add(id) : picks[kind].delete(id);
+$('filters').addEventListener('click', (e) => {
+  const x = e.target.closest('button');
+  if (!x) return;
+  const { kind, id } = x.dataset;
+  picks[kind].has(id) ? picks[kind].delete(id) : picks[kind].add(id);
   reset();
 });
 $('clear').addEventListener('click', () => { $('q').value = ''; Object.values(picks).forEach((s) => s.clear()); reset(); $('q').focus(); });
@@ -200,7 +307,7 @@ $('list').addEventListener('click', (e) => {
 });
 const setBig = (on) => {
   document.documentElement.classList.toggle('big', on);
-  $('big').textContent = on ? 'Normal text' : 'Bigger text';
+  $('big').textContent = on ? 'Normal text' : 'Even bigger text';
   try { localStorage.setItem('big', on ? '1' : ''); } catch {}
 };
 $('big').addEventListener('click', () => setBig(!document.documentElement.classList.contains('big')));
