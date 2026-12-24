@@ -5,168 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>The Book List</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317181A'/%3E%3Cpath d='M9 8h14M9 14h14M9 20h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23A3161A' d='M6 3h20v26l-10-7-10 7z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0D0E12;--soft:#5D6068;--bg:#F5F5F7;--card:#fff;--line:#ECECEF;--accent:#3B3BE0}
+/* Three type sizes (1, 1.35, 2.2), two weights, one ink, one red. Red marks what you picked or can press. */
+:root{--ink:#111;--red:#A3161A;--rule:#555;--ui:'Libre Franklin',Arial,sans-serif}
 *{box-sizing:border-box}
-html{font-size:16px;-webkit-text-size-adjust:100%}
-html.big{font-size:19.5px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 'Atkinson Hyperlegible Next',Verdana,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button,input,select{font:inherit;color:inherit}
-button,select{cursor:pointer}
-button{border:0;background:none;padding:0}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html{font-size:21px;-webkit-text-size-adjust:100%}
+html.large{font-size:27px}
+body{margin:0;background:#fff;color:var(--ink);font:400 1rem/1.45 var(--ui)}
+button,input,select{font:inherit;color:inherit;border-radius:0}
+button{padding:0;border:0;background:none;text-align:left;cursor:pointer}
+:focus-visible{outline:4px solid var(--red);outline-offset:4px}
 [hidden]{display:none!important}
-.wrap{max-width:78rem;margin:0 auto;padding:4rem 2rem 5rem}
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
-h1{margin:0;font-size:clamp(2.6rem,6vw,4.25rem);font-weight:600;line-height:1;letter-spacing:-.045em}
-.lede{margin:.9rem 0 0;font-size:1.2rem;color:var(--soft)}
-#big{flex:none;min-height:44px;padding:0 1.1rem;border-radius:99px;background:var(--card);font-weight:500;box-shadow:0 1px 2px #0000000f}
-.search{position:relative;margin:2.2rem 0 2.8rem}
-.search svg{position:absolute;left:1.4rem;top:50%;margin-top:-11px;color:var(--soft);pointer-events:none}
-#q{width:100%;height:4.1rem;padding:0 1.4rem 0 3.7rem;font-size:1.2rem;border:0;border-radius:1.2rem;background:var(--card);box-shadow:0 1px 2px #0000000a,0 10px 30px #0000000d}
-#q::placeholder{color:var(--soft)}
-.cols{display:flex;align-items:flex-start;gap:3rem}
-aside{flex:0 0 17rem;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding:4px;margin:-4px;scrollbar-width:thin}
-.f{margin-bottom:1.8rem}
-.f h2{margin:0 0 .7rem;font-size:1rem;font-weight:600}
-.pills{display:flex;flex-wrap:wrap;gap:.45rem}
-.pill{min-height:40px;padding:0 .95rem;border-radius:99px;background:var(--card);font-size:.94rem;font-weight:500;box-shadow:0 1px 2px #0000000f;transition:background .15s,color .15s}
-.pill .n{display:none}
-.grp{margin:1.1rem 0 .25rem;padding-left:.8rem;font-size:.88rem;color:var(--soft)}
-.g{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;min-height:38px;padding:.2rem .8rem;border-radius:.7rem;text-align:left;font-weight:500;transition:background .15s}
-.g .n{font-size:.88rem;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
-.g:hover{background:#E8E8EC}
-.pill:hover{background:#E8E8EC}
-.on,.on:hover{background:var(--ink);color:#fff}
-.on .n{color:#C9CAD0}
-.none{opacity:.45}
-main{flex:1;min-width:0}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.2rem;margin-bottom:1.6rem}
-.bar>div{display:flex;align-items:center;gap:1rem}
-#count{margin:0;font-size:1.1rem;font-weight:600}
-#clear{min-height:44px;color:var(--accent);font-weight:500}
-select{appearance:none;-webkit-appearance:none;height:44px;padding:0 2.6rem 0 1.1rem;border:0;border-radius:99px;font-weight:500;box-shadow:0 1px 2px #0000000f;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235D6068' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 1.05rem center}
-section{margin-bottom:3rem}
-section>h2{display:flex;align-items:baseline;gap:.6rem;margin:0 0 1rem;font-size:1.9rem;font-weight:600;letter-spacing:-.03em;line-height:1.15}
-section>h2 span{font-size:1.05rem;font-weight:400;letter-spacing:0;color:var(--soft)}
-ul{list-style:none;margin:0;padding:0;border-radius:1.3rem;background:var(--card);overflow:hidden;box-shadow:0 1px 2px #0000000a,0 8px 24px #00000008}
-li+li{border-top:1px solid var(--line)}
-.book{display:flex;align-items:center;gap:1.5rem;width:100%;padding:1.15rem 1.5rem;text-align:left;transition:background .15s}
-.book:hover{background:#FAFAFB}
-.book:focus-visible{outline-offset:-3px;border-radius:1.3rem}
-.name{flex:1;min-width:0;overflow-wrap:anywhere}
-.name b{display:block;font-size:1.3rem;font-weight:600;line-height:1.25;letter-spacing:-.02em;text-wrap:pretty}
-.name em{display:block;margin-top:.15rem;font-style:normal;font-size:1.02rem;line-height:1.4;text-wrap:pretty}
-.name span{display:block;margin-top:.25rem;color:var(--soft)}
-.meta{flex:none;display:flex;align-items:center;gap:1.1rem;font-variant-numeric:tabular-nums}
-.price{min-width:6.6rem;text-align:right;color:var(--soft)}
-.price i{display:inline-block;padding:.25rem .75rem;border-radius:99px;font-style:normal;font-weight:600}
-.p1 i{background:#FFE3A3;color:#4A3000}.p2 i{background:#D6F2E0;color:#0B4A2A}
-.star{display:flex;align-items:center;gap:.35rem;min-width:3.7rem;font-weight:600}
-.star svg{color:#E09A00}
-.chev{color:#8A8D96;transition:transform .2s}
-[aria-expanded=true] .chev{transform:rotate(180deg)}
-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:1rem 2rem;margin:0;padding:.2rem 1.5rem 1.6rem}
-dt{font-size:.9rem;color:var(--soft)}
-dd{margin:.1rem 0 0;text-wrap:pretty}
-.wide{grid-column:1/-1;max-width:44rem}
-.empty{padding:3rem 1.5rem;border-radius:1.3rem;background:var(--card);text-align:center;font-size:1.1rem}
-.more{display:flex;flex-wrap:wrap;gap:.7rem}
-.more button{min-height:50px;padding:0 1.6rem;border-radius:99px;background:var(--card);font-weight:600;box-shadow:0 1px 2px #0000000f}
-.more button:first-child{background:var(--ink);color:#fff}
-.note{max-width:42rem;margin:2.5rem 0 0;font-size:.94rem;color:var(--soft);text-wrap:pretty}
-#fbtn{display:none}
-@media (max-width:900px){
-.wrap{padding:2.2rem 1.1rem 3.5rem}
-.search{margin:1.6rem 0 1rem}
-.cols{flex-direction:column;align-items:stretch;gap:1.5rem}
-aside{display:none;position:static;max-height:none;flex:none}aside.show{display:block}
-.g,.pill{min-height:44px}
-#fbtn{display:block;min-height:52px;border-radius:1.2rem;background:var(--ink);color:#fff;font-weight:600}
+.page{display:grid;grid-template-columns:14.5rem minmax(0,42rem);column-gap:3.2rem;max-width:62.5rem;margin:0 auto;padding:2.6rem 1.4rem 5rem}
+h1,h2{margin:0;font:700 2.2rem/1.08 var(--ui);letter-spacing:-.022em}
+.act{min-height:48px;color:var(--red);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.act:hover{color:var(--ink)}
+.title .act{margin-top:.7rem}
+.find label{display:block;margin-bottom:.35rem;font-weight:700}
+#q{display:block;width:100%;height:3.1rem;padding:0 .8rem;border:3px solid var(--ink);background:#fff}
+.sorts{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;margin-top:1.1rem}
+.sorts label{flex:1 1 9rem;font-weight:700}
+select{appearance:none;-webkit-appearance:none;display:block;width:100%;height:2.6rem;padding:0 1.6rem 0 0;border:0;border-bottom:2px solid var(--ink);font-weight:400;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath d='M1 1h16L9 11z' fill='%23111'/%3E%3C/svg%3E") no-repeat right .2rem center}
+.sorts .pickgenre{display:none}
+nav{margin-top:2.6rem}
+nav p{margin:1.5rem 0 .2rem;font-weight:700}
+nav button{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;width:100%;min-height:44px;padding:.28rem 0;line-height:1.25}
+nav button span:last-child{font-variant-numeric:tabular-nums}
+nav button:hover span:first-child{text-decoration:underline;text-underline-offset:.25em}
+nav [aria-current=true]{color:var(--red);font-weight:700}
+nav [aria-current=true] span:first-child{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
+main{margin-top:2.6rem;min-width:0;scroll-margin-top:1rem}
+.count{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1.4rem;min-height:48px;margin:0}
+section{margin-top:3.4rem}
+section:first-child{margin-top:.6rem}
+section h2{padding-bottom:.7rem;border-bottom:4px solid var(--ink)}
+ul{margin:0;padding:0;list-style:none}
+li{border-bottom:1px solid var(--rule)}
+.book{display:grid;grid-template-columns:minmax(0,1fr) auto 1rem;column-gap:1.2rem;align-items:baseline;width:100%;padding:1rem 0}
+.t{font:400 1.35rem/1.28 var(--ui);overflow-wrap:break-word;text-wrap:pretty}
+.t b{font-weight:700;letter-spacing:-.008em}
+.book:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.by{grid-column:1;margin-top:.15rem}
+.v{white-space:nowrap;font-variant-numeric:tabular-nums}
+.s{font:700 1.35rem/1 var(--ui);text-align:right}
+dl{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.55rem 1.2rem;margin:0;padding:.2rem 0 1.6rem}
+dt{font-weight:700}
+dd{margin:0;text-wrap:pretty}
+#next{margin-top:1.4rem}
+.note{margin:3.4rem 0 0;text-wrap:pretty}
+@media (max-width:1000px){
+.page{display:block;padding:1.6rem 1.05rem 3.5rem}
+.find{margin-top:1.4rem}
+nav{display:none}
+.sorts .pickgenre{display:block;flex-basis:100%}
+main{margin-top:1.8rem}
 }
 @media (max-width:620px){
-.book{flex-wrap:wrap;gap:.6rem;padding:1.05rem 1.15rem;position:relative}
-.name{flex:1 1 100%;padding-right:2rem}
-.price{min-width:0;text-align:left}
-.chev{position:absolute;right:1.1rem;top:1.3rem}
-dl{padding:0 1.15rem 1.3rem}
+html{font-size:20px}html.large{font-size:25px}
+.sorts{gap:.35rem;margin-top:.9rem}
+.sorts label{display:grid;grid-template-columns:4.2rem minmax(0,1fr);align-items:center;flex-basis:100%}
+.sorts .pickgenre{display:block}
+.find{margin-top:.8rem}
+h1,h2{font-size:1.9rem}
+.book{grid-template-columns:minmax(0,1fr) 1rem;column-gap:.8rem}
+.v{grid-row:3;grid-column:1;margin-top:.15rem}
+.s{grid-row:1;grid-column:2}
+dl{display:block}dd{margin-bottom:.7rem}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{aside,#fbtn,.search,#big,.more,select,#clear,.chev{display:none!important}body{background:#fff}li{break-inside:avoid}}
-
-/* Low vision: large type, near-black text, thick outlines, big targets */
-:root{--ink:#000;--soft:#2B2D33;--line:#B9BCC4;--accent:#1A2FC4}
-html{font-size:21px}html.big{font-size:27px}
-:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
-.wrap{max-width:72rem;padding:2.6rem 1.6rem 4rem}
-h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;letter-spacing:-.03em}
-.lede{font-size:1.15rem}
-#big,.pill,select,#q,.more button{border:2px solid #000;box-shadow:none}
-#big{min-height:60px;font-weight:600}
-.search{margin:1.6rem 0 2rem}
-.search svg{color:#000}
-#q{height:3.6rem;font-size:1.2rem;border-width:3px;border-radius:.9rem}
-.cols{gap:2.2rem}
-aside{position:static;max-height:none;overflow:visible;flex-basis:16.5rem}
-.f h2{font-size:1.2rem;font-weight:700}
-.pill{min-height:56px;font-size:1rem;font-weight:600}
-.grp{padding-left:0;font-size:1rem;font-weight:700;color:#000}
-.g{justify-content:flex-start;min-height:56px;padding:.3rem .5rem;font-size:1rem;line-height:1.25}
-.g .n{margin-left:auto;font-size:1rem}
-.g::before{content:"";flex:none;width:28px;height:28px;border:3px solid #000;border-radius:7px;background:#fff}
-.g.on::before{border-color:#fff;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11.5l4.5 4.5 9-10'/%3E%3C/svg%3E")}
-.on .n{color:#fff}
-.none{opacity:1;color:#5D6068}.none .n{color:#5D6068}.none::before{border-color:#8A8D96}.pill.none{border-color:#8A8D96}
-#count{font-size:1.25rem;font-weight:700}
-#clear{min-height:56px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-select{height:60px;font-weight:600}
-section>h2{font-size:1.85rem;font-weight:700}
-section>h2 span{font-size:1.15rem}
-ul{border:2px solid #000;box-shadow:none}
-.book,.book:hover{align-items:flex-start;padding:1.15rem 1.3rem}
-.name b{font-size:1.42rem;font-weight:700;line-height:1.22;letter-spacing:-.01em}
-.name em{font-size:1.1rem;font-weight:500}
-.name>span{font-size:1.05rem}
-.name .meta{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:.55rem;font-size:1.05rem;color:#000}
-.name .meta span{margin:0}
-.name .meta .star{display:flex}.name .meta span{color:#000}
-.price{min-width:0;color:#000;font-weight:600}
-.p1 i,.p2 i{color:#000;font-weight:700}
-.p3 i,.p4 i{padding:.25rem 0}
-.star svg{color:#A35F00;width:1.1rem;height:1.1rem}
-.chev{flex:none;width:1.7rem;height:1.7rem;color:#000}
-dl{gap:.9rem 1.6rem;padding:.2rem 1.3rem 1.4rem;font-size:1.05rem}
-dt{font-size:1rem;font-weight:700;color:#000}
-.more button{min-height:64px;font-size:1.05rem}
-.note{font-size:1rem}
-@media (max-width:1050px){.wrap{padding:1.8rem 1rem 3rem}.search{margin:1.3rem 0 1rem}.cols{flex-direction:column;align-items:stretch;gap:1.3rem}aside{display:none;flex:none}aside.show{display:block}#fbtn{display:block;min-height:64px;padding:.4rem 1rem;border-radius:.9rem;background:#000;color:#fff;font-size:1.05rem;font-weight:700}}
-@media (max-width:620px){html{font-size:20px}html.big{font-size:25px}.top{flex-wrap:wrap}.name{padding-right:0}.book,.book:hover{flex-wrap:nowrap;gap:.5rem;padding:1rem .9rem}.chev{position:static}dl{padding:0 .9rem 1.2rem}}
+@media print{html{font-size:12pt}.find,nav,.act,.s{display:none!important}.page{display:block;padding:0}li{break-inside:avoid}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<div class="top"><div><h1>The Book List</h1><p class="lede">500 books from the shelves, sorted by genre.</p></div><button type="button" id="big">Even bigger text</button></div>
-<div class="search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5 19 19"/></svg>
-<input id="q" type="search" aria-label="Search by title or author" placeholder="Title or author" autocomplete="off"></div>
-</header>
-<div class="cols">
-<button type="button" id="fbtn" aria-expanded="false" aria-controls="filters"></button>
-<aside id="filters" aria-label="Filters"></aside>
-<main>
-<div class="bar">
-<div><p id="count" aria-live="polite"></p><button type="button" id="clear" hidden>Clear all</button></div>
-<select id="sort" aria-label="Sort by"><option value="genre">By genre</option><option value="title">By title</option><option value="price">Highest price first</option><option value="rating">Best rated first</option></select>
+<div class="page">
+<header class="title"><h1>The Book List</h1><button type="button" class="act" id="large">Larger text</button></header>
+<div class="find" role="search">
+<label for="q">Find a title or author</label>
+<input id="q" type="search" autocomplete="off">
+<div class="sorts">
+<label class="pickgenre">Genre<select id="genre"></select></label>
+<label>Price<select id="price"><option value="">Any price</option><option value="1">Worth checking</option><option value="2">$20 to $50</option><option value="3">$10 to $20</option><option value="4">Under $10</option><option value="0">Not priced</option></select></label>
+<label>Rating<select id="band"><option value="">Any rating</option><option value="4">4 and up</option><option value="3.5">3.5 to 4</option><option value="0">Under 3.5</option><option value="none">Not rated</option></select></label>
+<label>Order<select id="sort"><option value="genre">By genre</option><option value="title">A to Z</option><option value="price">Highest price</option><option value="rating">Best rated</option></select></label>
 </div>
+</div>
+<nav id="nav" aria-label="Genres"></nav>
+<main id="main">
+<p class="count"><span id="count" role="status"></span><button type="button" class="act" id="clear" hidden>Show all books</button></p>
 <div id="list"></div>
-<div class="more" id="more"><button type="button" id="next"></button><button type="button" id="all">Show all</button></div>
-<p class="note">Read from photos of the shelves, so books in back rows aren't here. Prices are rough guesses for used copies in good condition. Ratings are Goodreads averages out of 5, from 2017.</p>
+<button type="button" class="act" id="next">Show more books</button>
+<p class="note">This list was read from photos of the shelves, so books in back rows are missing. Prices are rough guesses for a used copy in good condition. A book with no price beside it is worth under $10 or couldn't be priced. Ratings are out of 5, from Goodreads readers in 2017.</p>
 </main>
-</div>
 </div>
 <script>
 const DATA = {"shelves":[{"name":"Current affairs, etiquette, California","stack":0,"photos":["2295"],"notes":["Poetry magazine, October 2012 issue (a magazine, not a book)"]},{"name":"Needlework, antiques, jewelry, business","stack":0,"photos":["2296"],"notes":["Not readable: one thin tan book, and three large books at the bottom of the stack (spines blank or turned away)"]},{"name":"Memoir, politics, sports","stack":0,"photos":["2297","2298"],"notes":["Not readable in this stack: an old brown book, a yellow cloth book, a dark book, and a floral-covered item"]},{"name":"Gardening, real estate, yearbooks","stack":1,"photos":["2299"],"notes":["Not readable in this stack: a white booklet, two dark books, and a white book with a pen sketch on the spine"]},{"name":"Poetry, quotations, literature","stack":0,"photos":["2300","2301","2302"],"notes":["Hidden behind the front row: at least two more books (one red spine ending \"…GUIDE\", one red spine starting \"THE…\")"]},{"name":"Poetry, memoir, Ireland, crafts","stack":0,"photos":["2303","2304","2305","2306"],"notes":["Dyeing in the Kitchen — Deb Menz (this is a video in a plastic case, not a book)","Not readable: a thin blue-and-white booklet, a thin book with a woven-pattern edge, and a white book hidden behind \"Charming Billy\""]},{"name":"Political books","stack":0,"photos":["2307","2308","2309"],"notes":["Also here: a funeral-home memorial register (\"A Loving Memorial\"), a VHS tape, an old yellowed paperback with no visible title, and one book hidden behind \"Supreme Injustice\""]},{"name":"Biography, birds, gardens","stack":0,"photos":["2310","2325"],"notes":[]},{"name":"Women, Ireland, travel, reference","stack":0,"photos":["2311","2312"],"notes":["Not readable: one red book in the back row, two thin grey spines, and a large book in a plastic cover lying flat"]},{"name":"Harry Potter and a stack","stack":0,"photos":["2313","2314"],"notes":["Not readable: one red book with no visible title"]},{"name":"Gardens, Christmas, family history","stack":0,"photos":["2315","2316"],"notes":["Not readable: one thin black spine, and one book with an ornate dark-and-gold cover in the back row. Five personal planners and notebooks are also on this shelf."]},{"name":"Fiction","stack":0,"photos":["2317","2318"],"notes":[]},{"name":"Politics, history, classics, health","stack":0,"photos":["2319","2320"],"notes":["Not readable: a floral-covered spiral-bound book and a dark patterned book"]},{"name":"Clinton, Los Angeles, crime, music","stack":0,"photos":["2321","2322"],"notes":["Not readable: one tan book hidden behind \"The Victorian Vision\""]},{"name":"Antiques, Shakespeare, gardens, Bibles","stack":0,"photos":["2323","2324"],"notes":["Not readable: a large old boxed volume with no lettering on the visible side, a brown leather-covered book, and a dark red book in the back row"]},{"name":"The Roosevelts and the First World War","stack":0,"photos":["2326","2327","2344","2345","2346"],"notes":["Not readable: one thin white spine and one thin red spine with no visible title"]},{"name":"Truman, Korea, the Cold War","stack":0,"photos":["2328","2329","2330"],"notes":[]},{"name":"The Kennedy family","stack":0,"photos":["2331","2332"],"notes":[]},{"name":"Stack in front of the Kennedy shelf","stack":1,"photos":["2333"],"notes":["Not readable: an old cream-colored textured book on top of the stack"]},{"name":"John F. Kennedy","stack":0,"photos":["2334","2335","2336"],"notes":["Not readable: a large book lying across the top of this row, spine turned away"]},{"name":"Robert Kennedy and a stack in front","stack":0,"photos":["2337","2338","2339"],"notes":["Not readable: an old red cloth book (Longmans) in the stack; its gilt title is too faded to read"]},{"name":"Foreign policy, literature","stack":1,"photos":["2340","2341","2342"],"notes":["Not readable: an old cloth book on top of the stack"]},{"name":"Lyndon Johnson","stack":0,"photos":["2343"],"notes":[]},{"name":"Stack, with a Roosevelt row behind","stack":1,"photos":["2347"],"notes":["Not readable in the back row: a maroon book and a grey book"]},{"name":"Source Records of the Great War","stack":0,"photos":["2349"],"notes":[]},{"name":"Eleanor and Franklin Roosevelt","stack":1,"photos":["2350","2351"],"notes":[]},{"name":"Stack with “Mila 18”","stack":1,"photos":["2352","2353"],"notes":["Not readable: one white book in the stack with large lettering, title hidden"]},{"name":"The Second World War","stack":1,"photos":["2354","2355"],"notes":[]},{"name":"Stack with “The Comfort Women”","stack":1,"photos":["2356","2357"],"notes":[]},{"name":"Stack with “The Best of Times”","stack":1,"photos":["2358","2359"],"notes":["Not readable: an old tan book between \"The Hunting of the President\" and \"Citizen Soldiers\"; a book with a blue edge under \"Washington Goes to War\"; a thin yellow folder"]},{"name":"Stack with “Abraham Lincoln”","stack":1,"photos":["2360"],"notes":[]},{"name":"Stack with “The Diary of a Young Girl”","stack":1,"photos":["2361","2362"],"notes":["Also here: a book or photo album with \"Charlie & Ann Cooper\" on the cover (looks like a personal family book), a cream book with its title hidden, and several large books with only the page edges showing"]},{"name":"Lincoln","stack":0,"photos":["2363","2364","2365"],"notes":["Not readable: two books hidden in the back row (one starts \"TH…\", one starts \"LI…\") and a stack of three books showing only page edges"]},{"name":"Lincoln, Sandburg, and others","stack":0,"photos":["2366","2367","2368"],"notes":["Not readable: a large dark leather book with raised bands, and a dark book with gold script lettering"]},{"name":"The Civil War","stack":1,"photos":["2369","2370"],"notes":[]},{"name":"Lincoln and others","stack":1,"photos":["2371","2372","2373"],"notes":["Not readable: one thin pamphlet between the books"]},{"name":"The Civil War","stack":1,"photos":["2374"],"notes":["Not readable: a stack of large books at the left showing only page edges"]},{"name":"Churchill, California, Mark Twain, Margaret Mead","stack":0,"photos":["2376"],"notes":["Not readable: two old tan books on the shelf above, and one dark red book hidden behind the right-hand stack"]}],"books":[[1,"And I Haven't Had a Bad Day Since","Charles B. Rangel",0,0,4,3.39,23,"",-1,"B"],[2,"C Street: The Fundamentalist Threat to American Democracy","Jeff Sharlet",0,0,4,3.83,414,"",-1,"O"],[3,"Why and How Women Will Elect the Next President","Eleanor Smeal",0,0,4,0,0,"",-1,"V"],[4,"The Battle for Peace: A Frontline Vision of America's Power and Purpose","Zinni and Koltz, foreword by Tom Clancy",0,0,4,3.39,69,"",-1,"O"],[5,"A Very Stable Genius","Philip Rucker and Carol Leonnig",0,0,4,0,0,"",-1,"O"],[6,"They Only Look Dead","E.J. Dionne Jr.",0,0,4,0,0,"",-1,"O"],[7,"Little Known Tales in California History","Pryor",0,0,4,3.62,16,"",-1,"Q"],[8,"Republican Gomorrah: Inside the Movement That Shattered the Party","Blumenthal",0,0,4,3.9,1065,"",-1,"O"],[9,"Men Are from Mars, Women Are from Venus","John Gray, Ph.D.",0,0,4,3.52,132145,"",-1,"M"],[10,"Classic Tales in California History","Pryor",0,0,4,0,0,"",-1,"Q"],[11,"Earth in the Balance","Senator Al Gore",0,0,4,3.77,1209,"",-1,"O"],[12,"Walden and Civil Disobedience","Henry David Thoreau (Barnes & Noble Classics)",0,0,4,3.96,29661,"",-1,"L"],[13,"The Great Unraveling","Paul Krugman",0,0,4,3.93,1680,"",-1,"X"],[14,"The Amy Vanderbilt Complete Book of Etiquette: A Guide to Contemporary Living","revised and expanded by Letitia Baldrige",0,0,4,0,0,"",-1,"M"],[15,"Graces","Cotner",0,0,4,0,0,"",-1,"E"],[16,"An Emily Post book by Elizabeth L. Post","the rest of the title is hidden behind \"Graces\"",0,1,0,0,0,"",-1,"M"],[17,"Emily Post on Entertaining","Elizabeth L. Post",0,0,4,3.68,38,"",-1,"M"],[18,"And the Band Played On","Randy Shilts",0,0,4,4.37,18232,"",-1,"O"],[19,"The Alchemy of Finance","George Soros",0,0,4,3.71,1944,"",-1,"X"],[20,"Woman's Day Book of American Needlework","Rose Wilder Lane",1,0,4,4.25,24,"",-1,"D"],[21,"Reader's Digest Family Safety & First Aid","",1,0,4,0,0,"",-1,"M"],[22,"Arthritis: A Comprehensive Guide, Third Edition","Fries",1,0,4,0,0,"",-1,"M"],[23,"The Return of Depression Economics","Paul Krugman",1,0,4,3.81,6967,"",-1,"X"],[24,"The Founding of the Henry E. Huntington Library and Art Gallery","",1,0,3,0,0,"",-1,"Q"],[25,"The Official Scrabble Players Dictionary (Merriam-Webster)","",1,0,4,4.27,955,"",-1,"Y"],[26,"Wicker Furniture: Styles and Prices, Revised Edition","Swedberg",1,0,4,0,0,"",-1,"D"],[27,"Bakelite Bangles: Price & Identification Guide","Parry",1,0,2,0,0,"$15 to $30",-1,"D"],[28,"Costume Jewelry: The Great Pretenders","Kelley and Schiffer",1,0,3,0,0,"",-1,"D"],[29,"Vintage Jewelry for Investment and Casual Wear","Edeen",1,0,3,0,0,"",-1,"D"],[30,"Victorian Treasures: An Album and Historical Guide for Collectors","Wallace",1,0,3,0,0,"",-1,"D"],[31,"Three Centuries of American Furniture","Oscar P. Fitzgerald",1,0,3,0,0,"",-1,"D"],[32,"Divergent Paths","Bernhardt, Morris, Handcock, Scott",1,0,3,0,0,"",-1,"X"],[33,"We're Right, They're Wrong","James Carville",1,0,4,3.68,431,"",-1,"O"],[34,"Backlash","Susan Faludi",1,0,4,3.98,7571,"",-1,"V"],[35,"Wooden: A Coach's Life","Seth Davis",1,0,4,4.26,518,"",-1,"S"],[36,"The Iron Triangle: Inside the Secret World of the Carlyle Group","Briody",1,0,4,3.48,140,"",-1,"O"],[37,"Perfectly Legal: The Covert Campaign to Rig Our Tax System to Benefit the Super Rich—and Cheat Everybody Else","David Cay Johnston",1,0,4,4.14,636,"",-1,"X"],[38,"Inside Steve's Brain, Expanded Edition","Leander Kahney",1,0,4,3.88,3926,"",-1,"X"],[39,"Worse Than Wa[tergate]","[John W. Dean] (title partly hidden by a bowl)",2,1,0,0,0,"",-1,"O"],[40,"\"Surely You're Joking, Mr. Feynman!\"","Richard P. Feynman",2,0,4,4.29,101970,"",-1,"B"],[41,"One Knee Equals Two Feet (And Everything Else You Need to Know About Football)","[John Madden]",2,0,4,3.54,184,"",-1,"S"],[42,"Training a Tiger","Earl Woods",2,0,4,3.3,79,"",-1,"S"],[43,"Dr[eams from My Father]","Barack Obama (only the first letters of the title are visible)",2,1,0,0,0,"",-1,"I"],[44,"Identity Crisis","Sides, Tesler, Vavreck",2,0,4,0,0,"",-1,"O"],[45,"The President's Health Security Plan","The White House Domestic Policy Council",2,0,4,0,0,"",-1,"O"],[46,"The Truths We Hold","Kamala Harris",2,0,4,0,0,"",-1,"B"],[47,"To Kill a Mockingbird","[Harper Lee]",2,0,4,4.26,3402363,"",-1,"F"],[48,"A book by Susan Orlean","title hidden by a bottle (red cloth with gold decoration; probably The Library Book)",2,1,0,0,0,"",-1,"U"],[49,"Saint Louis University Alumni Directory 1979","",2,0,3,0,0,"",-1,"Z"],[50,"The Complete Book of Papercrafts (Hermes House)","",2,0,4,3.36,14,"",-1,"D"],[51,"Pat Welsh's Southern California Gardening (Chronicle Books)","",3,0,4,4.4,45,"",-1,"G"],[52,"California Real Estate Principles, edition 10.1","Brady, Estes, McKenzie",3,0,4,0,0,"",-1,"X"],[53,"Sunset Western Garden Book","",3,0,4,4.18,34,"",-1,"G"],[54,"Crimson & Gray, Van Nuys High School yearbook, 1979 (Vol. 60)","",3,0,1,0,0,"",4,"Z"],[55,"Robert A. Millikan Junior High School yearbook, 1978","",3,0,1,0,0,"",4,"Z"],[56,"Crimson and Gray, Van Nuys High School yearbook, 1980 (Vol. 61)","",3,0,1,0,0,"",4,"Z"],[57,"Crimson and Gray, Van Nuys High School yearbook, 1981 (Vol. 62)","",3,0,1,0,0,"",4,"Z"],[58,"Crimson and Gray yearbook, 1985 (Vol. 66)","",3,0,1,0,0,"",4,"Z"],[59,"Crimson and Gray, Van Nuys High School yearbook, 1983 (Vol. 64)","",3,0,1,0,0,"",4,"Z"],[60,"Saint Louis University alumni directory","a second volume; the spine end shows \"84\", so probably 1984",3,1,0,0,0,"",-1,"Z"],[61,"Six Centuries of Great Poetry","edited by Robert Penn Warren and Albert Erskine",4,0,4,3.95,98,"",-1,"P"],[62,"Beowulf","translated by Burton Raffel (Mentor)",4,0,4,3.42,184663,"",-1,"P"],[63,"Crown's Book of Political Quotations","Michael Jackman",4,0,4,0,0,"",-1,"Y"],[64,"What Your Handwriting Reveals","Albert E. Hughes",4,0,4,0,0,"",-1,"Y"],[65,"Bartlett's Familiar Quotations","John Bartlett",4,0,4,4.28,1158,"",-1,"Y"],[66,"The Longman Anthology of British Literature, Fourth Edition, Volume 1A: The Middle Ages","Damrosch and others",4,0,4,0,0,"",-1,"L"],[67,"The Longman Anthology of British Literature, Fourth Edition, Volume 1B: The Early Modern Period","Damrosch and others",4,0,4,0,0,"",-1,"L"],[68,"The Longman Anthology of British Literature, Fourth Edition, Volume 1C: The Restoration and the Eighteenth Century","Damrosch and others",4,0,4,0,0,"",-1,"L"],[69,"The Real Guide: Ireland","",4,0,4,0,0,"",-1,"T"],[70,"The Hill We Climb","Amanda Gorman",4,0,4,0,0,"",-1,"P"],[71,"Celtic Fire","edited by Robert Van de Weyer",4,0,4,3.81,27,"",-1,"E"],[72,"Collected Poems of Emily Dickinson","",4,0,4,4.21,9637,"",-1,"P"],[73,"The Reader's Companion to American History","Eric Foner and John A. Garraty, editors",4,0,4,0,0,"",-1,"H"],[74,"My Life","Bill Clinton (First Edition sticker)",4,0,3,3.72,37960,"",-1,"I"],[75,"Masters of American Literature, Volume Two","Pochmann and Allen",4,0,4,0,0,"",-1,"L"],[76,"Andersen's Works: Story of My Life","[Hans Christian Andersen] (old green cloth, Hurd & Houghton)",4,0,2,0,0,"$30 to $75 (1870s Hurd & Houghton edition)",-1,"B"],[77,"A Bound Man: Why We Are Excited About Obama and Why He Can't Win","Shelby Steele",4,0,4,3.04,139,"",-1,"O"],[78,"The Education of a Coach","David Halberstam",4,0,4,3.9,3658,"",-1,"S"],[79,"Dubliners","James Joyce (Modern Library)",5,0,4,3.86,93509,"",-1,"F"],[80,"The Norton Anthology of Poetry, Third Edition","Allison, Barrows, Blake, Carr, Eastman, English",5,0,3,4.31,3449,"",-1,"P"],[81,"Fallingwater: Frank Lloyd Wright's Romance with Nature","",5,0,4,3.98,58,"",-1,"A"],[82,"A thin cream paperback with \"Jane Austen\" on the spine","title not visible",5,1,0,0,0,"",-1,"U"],[83,"The Collected Poetry of W.H. Auden","",5,0,4,4.06,34,"",-1,"P"],[84,"Leaves of Grass","Walt Whitman",5,0,4,4.13,68459,"",-1,"P"],[85,"Hand Dyeing Yarn and Fleece","Callahan",5,0,4,4.32,320,"",-1,"D"],[86,"Gregory Peck","Michael Freedland",5,0,4,0,0,"",-1,"B"],[87,"What Happened","Hillary Rodham Clinton",5,0,4,4.11,11364,"",-1,"O"],[88,"The Hellfire Club","Jake Tapper",5,0,4,0,0,"",-1,"F"],[89,"Lead from the Outside: How to Build Your Future and Make Real Change","Stacey Abrams",5,0,4,0,0,"",-1,"O"],[90,"The Best of LA","The Staff of the L.A. Weekly",5,0,4,0,0,"",-1,"Q"],[91,"Charming Billy","Alice McDermott",5,0,4,3.41,8438,"",-1,"F"],[92,"Auden (Everyman's Library Pocket Poets)","",5,0,4,0,0,"",-1,"P"],[93,"A Grief Observed","C.S. Lewis",5,0,4,4.25,39405,"",-1,"E"],[94,"Letting the Body Lead","Jenn Crowell",5,0,4,3.3,60,"",-1,"F"],[95,"The Big Short","Michael Lewis",5,0,4,4.26,102186,"",-1,"X"],[96,"Me","Katharine Hepburn",5,0,4,3.87,10833,"",-1,"B"],[97,"Malachi McCormick's Irish Country Cooking","",5,0,4,0,0,"",-1,"M"],[98,"Cradled in Sweden","Carl-Erik Johansson",5,0,2,0,0,"$15 to $30",-1,"T"],[99,"Iacocca: An Autobiography","Lee Iacocca with William Novak",5,0,4,3.94,6525,"",-1,"B"],[100,"Jesse James: Last Rebel of the Civil War","T.J. Stiles",5,0,4,4.1,790,"",-1,"B"],[101,"Living History","Hillary Rodham Clinton",5,0,4,3.75,25325,"",-1,"B"],[102,"The Buying of the President 2000","Charles Lewis and the Center for Public Integrity",5,0,4,0,0,"",-1,"O"],[103,"The Friday Night Knitting Club","Kate Jacobs",5,0,4,3.41,65557,"",-1,"F"],[104,"Imagining Characters: Six Conversations About Women Writers","Byatt and Sodré",5,0,4,4.19,135,"",-1,"L"],[105,"English Victorian Poetry","Negri (Dover)",5,0,4,3.97,238,"",-1,"P"],[106,"English Romantic Poetry: An Anthology","Appelbaum (Dover)",5,0,4,3.94,579,"",-1,"P"],[107,"Frankenstein","Shelley (Dover)",5,0,4,3.76,904978,"",-1,"F"],[108,"The Radica[l …]","the rest of the title and the author are hidden",6,1,0,0,0,"",-1,"U"],[109,"Blinded by the [Right]","[David Brock]",6,0,4,3.85,1529,"",-1,"O"],[110,"[All's Fair]","Mary Matalin and James Carville with Peter Knobler (the title itself is not visible on the spine)",6,1,0,0,0,"",-1,"O"],[111,"…And the Horse He Rode In On","[James Carville]",6,0,4,3.58,99,"",-1,"O"],[112,"A second James Carville book (blue spine)","title hidden",6,1,0,0,0,"",-1,"O"],[113,"It Could Happen […] (red spine)","the rest of the title and the author are hidden",6,1,0,0,0,"",-1,"U"],[114,"The Underclass","[Ken Auletta]",6,0,4,0,0,"",-1,"O"],[115,"Impostor: How George W. Bush Bankrupted America and Betrayed the Reagan Legacy","[Bruce Bartlett]",6,0,4,3.61,66,"",-1,"O"],[116,"The Exception to the Rulers: Exposing Oily Politicians, War Profiteers, and the Media That Love Them","Amy Goodman with David Goodman",6,0,4,4.09,788,"",-1,"O"],[117,"Supreme Injustice: How the High Court Hijacked Election 2000","Alan M. Dershowitz",6,0,4,3.68,112,"",-1,"O"],[118,"Rush Limbaugh Is a Big Fat Idiot and Other Observations","Al Franken",6,0,4,3.92,7551,"",-1,"O"],[119,"Lies and the Lying Liars Who Tell Them: A Fair and Balanced Look at the Right","Al Franken",6,0,4,3.81,26642,"",-1,"O"],[120,"Where Have All the Leaders Gone?","Lee Iacocca",6,0,4,3.69,1046,"",-1,"O"],[121,"Against All Enemies: Inside America's War on Terror","Richard A. Clarke",6,0,4,3.9,4188,"",-1,"O"],[122,"Between Hope and History","President Bill Clinton",6,0,4,3.31,83,"",-1,"I"],[123,"New Rules","Bill Maher",6,0,4,3.72,5186,"",-1,"O"],[124,"Hidden Treasures: Searching for Masterpieces of American Furniture","Leigh Keno and Leslie Keno with Joan Barzilay Freund",6,0,4,4.01,85,"",-1,"D"],[125,"The Palace Papers","Tina Brown",6,0,4,0,0,"",-1,"B"],[126,"Dear Mr. President","compiled by Stuart Hample",6,0,4,0,0,"",-1,"I"],[127,"Poems for the Millennium: The University of California Book of Romantic & Postromantic Poetry, Volume Three","Rothenberg and Robinson",6,0,2,0,0,"$20 to $35",-1,"P"],[128,"The 9/11 Commission Report","",6,0,4,3.56,3347,"",-1,"O"],[129,"Lucky Man: A Memoir","Michael J. Fox",7,0,4,4.06,18771,"",-1,"B"],[130,"Confucius","Ezra Pound (New Directions)",7,0,4,4.02,91,"",-1,"E"],[131,"Mockingbird","Charles J. Shields",7,0,4,3.96,4875,"",-1,"B"],[132,"Lindbergh: A Biography","Leonard Mosley",7,0,4,0,0,"",-1,"B"],[133,"Born Standing Up","Steve Martin",7,0,4,3.87,65703,"",-1,"B"],[134,"Maugham: A Biography","Ted Morgan",7,0,4,0,0,"",-1,"B"],[135,"Water, Prey, and Game Birds of North America (National Geographic Society)","",7,0,4,4.2,5,"",-1,"G"],[136,"Beth Chatto's Gravel Garden","",7,0,4,0,0,"",-1,"G"],[137,"The Drought-Defying California Garden","Greg Rubin and Lucy Warren",7,0,4,0,0,"",-1,"G"],[138,"Gardening with Less Water","Bainbridge",7,0,4,4.03,72,"",-1,"G"],[139,"Birds: Their Life, Their Ways, Their World (Reader's Digest)","",7,0,4,4.26,31,"",-1,"G"],[140,"Bird Watching for Dummies","Thompson and the editors of Bird Watcher's Digest",7,0,4,0,0,"",-1,"G"],[141,"[National Audubon] Society [Field Guide to North Am]erican [Wildfl]owers, Western [Region] (Knopf)","",7,0,4,4.27,113,"",-1,"G"],[142,"Clans and Families of Ireland","",8,0,4,3.71,31,"",-1,"T"],[143,"The Plantagenet Chronicles","edited by Elizabeth Hallam",8,0,4,3.95,94,"",-1,"H"],[144,"\"…And Ladies of the Club\"","Santmyer",8,0,4,4.13,10966,"",-1,"F"],[145,"Revo[lution from Within]","Steinem",8,0,4,4.08,1720,"",-1,"V"],[146,"A book by Elizabeth Gilbert","title hidden",8,1,0,0,0,"",-1,"U"],[147,"Are [Men] Nec[essary?]","Maureen Dowd",8,0,4,3.08,1464,"",-1,"V"],[148,"O[utrageous Acts and] E[veryday Rebellions]","Steinem (only the first letters of the title are visible)",8,1,0,0,0,"",-1,"V"],[149,"Birds of Los Angeles","",8,0,4,0,0,"",-1,"G"],[150,"What Would Jack[ie Do?]","Shelly Bra[nch and Sue Callaway]",8,0,4,3.6,629,"",-1,"M"],[151,"So You Think You're Irish","Kelleher",8,0,4,0,0,"",-1,"T"],[152,"The Feminine Mystique","Betty Friedan",8,0,4,3.85,16796,"",-1,"V"],[153,"HTML Pocket Reference","Jennifer Niederst",8,0,4,3.69,51,"",-1,"Y"],[154,"A Dictionary of Synonyms and Antonyms","Joseph Devlin",8,0,4,3.68,22,"",-1,"Y"],[155,"The New Roget's Thesaurus in Dictionary Form","",8,0,4,0,0,"",-1,"Y"],[156,"The New World Spanish/English, English/Spanish Dictionary","",8,0,4,0,0,"",-1,"Y"],[157,"In Search of Scotland","H.V. Morton",8,0,4,4.14,69,"",-1,"T"],[158,"The Story of the Other [Wise Man]","Henry Van Dy[ke] (thin paperback)",8,0,4,4.2,1566,"",-1,"N"],[159,"Rick Steves' Norway","",8,0,4,0,0,"",-1,"T"],[160,"Find Me","Rosie O'Donnell",8,0,4,3.32,1283,"",-1,"B"],[161,"Rescue","Davi[d Miliband]",8,0,4,0,0,"",-1,"O"],[162,"Our Rainbow Queen","",8,0,4,0,0,"",-1,"B"],[163,"Noble Conspirator: Florence S. Mahoney and the Rise of the National Institutes of Health","Robinson",8,0,3,0,0,"",-1,"B"],[164,"Mission San Fernando, Rey de España, 179[7–…]","",8,0,2,0,0,"$15 to $35",-1,"Q"],[165,"London: The Unique City","Rasmu[ssen]",8,0,4,0,0,"",-1,"T"],[166,"The Quotable Woman","compiled and edited by Elaine Pa[rtnow]",8,0,4,0,0,"",-1,"Y"],[167,"Seven Steps to Managing Your Aging Memory","Budson and O'Connor",8,0,4,0,0,"",-1,"M"],[168,"As We Remember Her","Carl Sferrazza Anthony (a second copy appears on the Kennedy shelf, photo IMG_2335)",8,0,4,4.07,60,"",-1,"K"],[169,"A black hardcover lying flat, title ends \"…M OF WOMEN\"","rest hidden",8,1,0,0,0,"",-1,"U"],[170,"Harry Potter and the Sorcerer's Stone (Year 1)","J.K. Rowling, hardcover",9,0,1,4.45,4972886,"",1,"J"],[171,"Harry Potter and the Chamber of Secrets (Year 2)","J.K. Rowling, paperback",9,0,1,4.38,1955144,"",1,"J"],[172,"Harry Potter and the Prisoner of Azkaban (Year 3)","J.K. Rowling, hardcover",9,0,1,4.53,2019176,"",1,"J"],[173,"Harry Potter and the Goblet of Fire (Year 4)","J.K. Rowling, hardcover",9,0,1,4.53,1912948,"",1,"J"],[174,"Harry Potter and the Goblet of Fire (Year 4)","J.K. Rowling, paperback (second copy)",9,0,1,4.53,1912948,"",1,"J"],[175,"Harry Potter and the Order of the Phoenix (Year 5)","J.K. Rowling, hardcover",9,0,1,4.47,1875594,"",1,"J"],[176,"Harry Potter and the Half-Blood Prince (Year 6)","J.K. Rowling, hardcover",9,0,1,4.54,1824878,"",1,"J"],[177,"Harry Potter and the Deathly Hallows (Year 7)","J.K. Rowling, hardcover",9,0,1,4.62,1889600,"",1,"J"],[178,"The Year of Magical Thinking","Joan Didion",9,0,4,3.86,101789,"",-1,"B"],[179,"Christmas Tales","Charles Dickens",9,0,4,4.02,451602,"",-1,"N"],[180,"Lady Almina and the Real Downton Abbey","The Countess of Carnarvon",9,0,4,3.61,14524,"",-1,"H"],[181,"Van Gogh (Taschen, Bibliotheca Universalis)","",9,0,3,0,0,"",-1,"A"],[182,"Collecting Plastic Jewelry (Schiffer)","",9,0,3,0,0,"",-1,"D"],[183,"[Mindsteps to the C]osmos","Gerald S. Hawkins",9,0,4,0,0,"",-1,"Y"],[184,"[…] America's Rivers and Lakes (National Geographic Society)","first words hidden; probably Still Waters, White Waters: Exploring America's Rivers and Lakes",9,1,0,0,0,"",-1,"G"],[185,"A National Geographic Society book whose title ends \"…AMERICA\"","rest hidden",9,1,0,0,0,"",-1,"U"],[186,"Two more National Geographic Society books","titles hidden",9,1,0,0,0,"",-1,"U"],[187,"Be H[appy]","Monica Sheehan (small black book)",9,0,4,4.22,156,"",-1,"M"],[188,"Pat Welsh's Southern California Gardening (a second copy; the other is in the stack in photo IMG_2299)","",10,0,4,4.4,45,"",-1,"G"],[189,"Hummingbird Gardens","Newfield and Nielsen",10,0,4,0,0,"",-1,"G"],[190,"Sissinghurst: Portrait of a Garden","Jane Brown",10,0,4,3.95,20,"",-1,"G"],[191,"The Night Before Christmas (Barnes & Noble)","",10,0,4,4.36,93024,"",-1,"N"],[192,"A Norman Rockwell Christmas","",10,0,4,0,0,"",-1,"N"],[193,"The Christmas Miracle of Jonathan Toomey","Wojciechowski, illustrated by Lynch",10,0,4,4.42,9361,"",-1,"N"],[194,"Guidebook: The J. Paul Getty Museum","",10,0,4,0,0,"",-1,"A"],[195,"Diabetes Meal Planning Made Easy, 2nd Edition","Warshaw (American Diabetes Association)",10,0,4,0,0,"",-1,"M"],[196,"Seven Stories of Christmas Love","Leo Buscaglia",10,0,4,3.98,218,"",-1,"N"],[197,"[The Story of] the Other Wise Man","Van Dyke (old green decorated hardcover)",10,0,4,4.2,1566,"",-1,"N"],[198,"The Christmas Tree","Julie Salamon, illustrated by Jill Weber",10,0,4,4.13,1099,"",-1,"N"],[199,"Impressionism","Courthion",10,0,4,3.83,24,"",-1,"A"],[200,"The World of Downton Abbey","Jessica Fellowes",10,0,4,4.11,5825,"",-1,"H"],[201,"Genealogical Research Essentials","Wright and Pratt",10,0,4,0,0,"",-1,"T"],[202,"Victoriana","Rachael Feild",10,0,4,0,0,"",-1,"D"],[203,"Divine Secrets of the Ya-Ya Sisterhood","Rebecca Wells",10,0,4,3.79,474118,"",-1,"F"],[204,"The Holy Bible (large gold-covered family Bible, lying flat)","",10,0,0,0,0,"",-1,"E"],[205,"The Glass Lake","Maeve Binchy (paperback)",11,0,4,3.9,18075,"",-1,"F"],[206,"The Brethren","John Grisham (paperback)",11,0,4,3.72,74517,"",-1,"F"],[207,"Playing for Pizza","John Grisham",11,0,4,3.42,37510,"",-1,"F"],[208,"The Partner","John Grisham",11,0,4,3.89,93336,"",-1,"F"],[209,"The Innocent Man","John Grisham",11,0,4,3.79,49009,"",-1,"O"],[210,"The Pelican Brief","John Grisham",11,0,4,3.95,299856,"",-1,"F"],[211,"The Rainmaker","John Grisham",11,0,4,3.91,144619,"",-1,"F"],[212,"The King of Torts","John Grisham",11,0,4,3.67,66172,"",-1,"F"],[213,"At least one more John Grisham hardcover in the back row, title starting \"The A…\"","rest hidden",11,1,0,0,0,"",-1,"F"],[214,"Heart and Soul","Maeve Binchy",11,0,4,3.77,12928,"",-1,"F"],[215,"Quentins","Maeve Binchy",11,0,4,3.88,19879,"",-1,"F"],[216,"Scarlet Feather","Maeve Binchy",11,0,4,3.93,22440,"",-1,"F"],[217,"Whitethorn Woods","Maeve Binchy",11,0,4,3.59,11813,"",-1,"F"],[218,"A Few of the Girls","Maeve Binchy",11,0,4,3.66,2577,"",-1,"F"],[219,"Who's Afraid of Virginia Woolf?","Edward Albee",11,0,4,4.08,50388,"",-1,"P"],[220,"She's Come Undone","Wally Lamb",11,0,4,3.85,272285,"",-1,"F"],[221,"The Works of Jack London: The Call of the Wild; Before Adam (old cloth volume)","",11,0,3,0,0,"",-1,"F"],[222,"Christ Stopped at Eboli","Carlo Levi",11,0,4,4.03,3729,"",-1,"B"],[223,"It Takes a Village","Hillary Rodham Clinton",12,0,4,3.58,2115,"",-1,"O"],[224,"The Rockefellers","Peter Collier and David Horowitz",12,0,4,3.76,113,"",-1,"B"],[225,"Fried Green Tomatoes at the Whistle Stop Cafe","Flagg",12,0,4,4.26,221070,"",-1,"F"],[226,"Alice's Ad[ventures in Wonderland] and Throu[gh the Looking-Glass] (Barnes & Noble Classics)","",12,0,4,4.06,381828,"",-1,"J"],[227,"Moving the Mountain","Flora Davis",12,0,4,4.19,21,"",-1,"V"],[228,"City of Quartz","Mike Davis",12,0,4,4.11,2431,"",-1,"Q"],[229,"The Norton Book of Classical Literature","Knox",12,0,4,4.19,112,"",-1,"L"],[230,"Profiles in Courage for Our Time","introduced and edited by Caroline Kennedy",12,0,4,3.79,165,"",-1,"O"],[231,"All Politics Is Local","Tip O'Neill with Gary Hymel",12,0,4,3.78,106,"",-1,"O"],[232,"In Our Defense: The Bill of Rights in Action","Ellen Alderman and Caroline Kennedy",12,0,4,3.95,375,"",-1,"O"],[233,"The Education of an Idealist","Samantha Power",12,0,4,0,0,"",-1,"B"],[234,"In Praise of Difficult Women","Karen Karbo (First Edition sticker)",12,0,3,4.75,4,"",-1,"V"],[235,"Primary Anatomy, Second Edition","Cates",12,0,3,0,0,"",-1,"M"],[236,"Healing and the Mind","Bill Moyers",12,0,4,4.21,564,"",-1,"M"],[237,"A Brilliant Madness","[Patty Duke and Gloria Hochman] (author name mostly hidden)",12,0,4,3.83,1412,"",-1,"B"],[238,"Kaiser Permanente Health Counts","",12,0,4,0,0,"",-1,"M"],[239,"An Invitation to the White House","Hillary Rodham Clinton",13,0,4,3.73,109,"",-1,"I"],[240,"Clinton: Portrait of Victory","P.F. Bentley",13,0,4,0,0,"",-1,"I"],[241,"The Victorian Vision","edited by John M. MacKenzie",13,0,3,3.71,14,"",-1,"H"],[242,"Chain of Command: The Road from 9/11 to Abu Ghraib","Seymour M. Hersh",13,0,4,3.97,933,"",-1,"O"],[243,"The Impeachment Report","with an introduction by Jon Meacham",13,0,4,0,0,"",-1,"O"],[244,"Bad Blood","John Carreyrou",13,0,4,0,0,"",-1,"X"],[245,"The Girl with the Dragon Tattoo","Stieg Larsson",13,0,4,4.11,1982596,"",-1,"F"],[246,"Down by the Los Angeles River","Linton",13,0,4,0,0,"",-1,"Q"],[247,"Dear Los Angeles","edited by David Kipen",13,0,4,0,0,"",-1,"Q"],[248,"Where the Highway Ends","Geneva Hamilton",13,0,2,0,0,"$15 to $30",-1,"Q"],[249,"A Cold Peace","Jeffrey E. Garten",13,0,4,0,0,"",-1,"O"],[250,"In Favor of the Sensiti[ve Man]","Anaïs Nin",13,0,4,4.03,484,"",-1,"L"],[251,"Never For[…] (black jacket)","the rest of the title and the author are hidden by a box",13,1,0,0,0,"",-1,"U"],[252,"Midnight in Washington","Adam Schiff",13,0,4,0,0,"",-1,"O"],[253,"Deadly Consequences","Deborah Prothrow-Stith, M.D., with Michaele Weissman",13,0,4,0,0,"",-1,"O"],[254,"Scoundrel Time","Lillian Hellman",13,0,4,3.92,498,"",-1,"B"],[255,"Strapless","Deborah Davis",13,0,4,3.87,3888,"",-1,"B"],[256,"Say Nothing: A True Story of Murder and Memory in Northern Ireland","[Patrick Radden Keefe]",13,0,4,0,0,"",-1,"H"],[257,"[The Hi]story of [Wit]chcraft","Summers (University Books)",13,0,4,3.74,386,"",-1,"H"],[258,"Milton Cross' Encyclopedia of the Great Composers and Their Music, New Revised Edition, Volume 1","Milton Cross and David Ewen",13,0,4,0,0,"",-1,"A"],[259,"The New Testament: Today's English Version, Third Edition (American Bible Society)","",14,0,4,0,0,"",-1,"E"],[260,"The New American Bible, Saint Joseph Edition, Large Type Illustrated","",14,0,4,0,0,"",-1,"E"],[261,"My Catholic Faith","[Louis La]Ravoire Morrow",14,0,2,0,0,"$15 to $30",-1,"E"],[262,"Book of Mormon; Doctrine and Covenants; Pearl of Great Price (one leather volume, Deseret)","",14,0,3,0,0,"",-1,"E"],[263,"Antiquing for Dummies","Zoglin and Shouse",14,0,4,3.43,28,"",-1,"D"],[264,"Antiques Roadshow Primer","Prisant",14,0,4,0,0,"",-1,"D"],[265,"The Complete Signet Classic Shakespeare","Sylvan Barnet",14,0,3,0,0,"",-1,"P"],[266,"America's Fascinating Indian Heritage (Reader's Digest)","",14,0,4,3.82,17,"",-1,"H"],[267,"Clues to America's Past (National Geographic Society)","",14,0,4,0,0,"",-1,"H"],[268,"A Family Christmas","Caroline Kennedy",14,0,4,3.9,231,"",-1,"N"],[269,"Gardens of the National Trust","Stephen Lacey",14,0,4,4.26,19,"",-1,"G"],[270,"Gardening Through the Ages","Penelope Hobhouse",14,0,4,0,0,"",-1,"G"],[271,"Bully!: The Life and Times of Theodore Roosevelt","Marschall",15,0,4,3.71,65,"",-1,"R"],[272,"The Roosevelt I Knew","Frances Perkins (a second copy is in the stack in photo IMG_2350)",15,0,1,3.95,38,"",2,"R"],[273,"No Ordinary Time","Doris Kearns Goodwin",15,0,4,4.19,29472,"",-1,"R"],[274,"The Crisis of the Old Order","Schlesinger (a second copy stands in the back row in photo IMG_2347)",15,0,3,4.14,266,"",-1,"R"],[275,"Progress and Poverty","Henry George (dark cloth copy; a second, brown copy is in photo IMG_2353)",15,0,3,4.26,217,"",-1,"X"],[276,"Theodore Roosevelt's Letters to His Children","",15,0,3,4.17,121,"",-1,"R"],[277,"Theodore Roosevelt: A Typical American (old green cloth)","",15,0,3,0,0,"",-1,"R"],[278,"Road to War","Millis",15,0,3,3.78,9,"",-1,"W"],[279,"Lion in the White House: A Life of Theodore Roosevelt","Donald",15,0,4,3.66,1182,"",-1,"R"],[280,"Our Country in War","Halstead (old grey cloth with a battleship on the spine)",15,0,2,0,0,"$15 to $40 (published 1898)",-1,"W"],[281,"In War's Dark Shadow","W. Bruce Lincoln",15,0,4,3.9,108,"",-1,"W"],[282,"All Quiet on the Western Front","Remarque",15,0,4,3.93,273306,"",-1,"F"],[283,"The World War for Liberty (old red cloth)","",15,0,3,0,0,"",-1,"W"],[284,"The Nations at War: A Current History","Abbot (old red cloth)",15,0,3,0,0,"",-1,"W"],[285,"Napoleon and Hitler","Desmond Seward",15,0,4,3.4,80,"",-1,"W"],[286,"Truman","David McCullough",16,0,4,4.13,58825,"",-1,"I"],[287,"Harry S. Truman","Margaret Truman",16,0,4,3.98,426,"",-1,"I"],[288,"The Coldest Winter: America and the Korean War","[David Halberstam]",16,0,4,4.19,5557,"",-1,"W"],[289,"A Rumor of War","Philip Caputo",16,0,4,4.13,9966,"",-1,"W"],[290,"This Kind of War","Fehrenbach",16,0,4,4.22,1205,"",-1,"W"],[291,"Dear Bess: The Letters from Harry to Bess Truman, 1910–1959","edited by Robert H. Ferrell",16,0,4,0,0,"",-1,"I"],[292,"Armageddon","Leon Uris",16,0,4,4.07,4159,"",-1,"F"],[293,"The Fateful Alliance","George F. Kennan",16,0,4,3.86,29,"",-1,"H"],[294,"Letters to Jackie: Condolences from a Grieving Nation","Ellen Fitzpatrick",16,0,4,3.94,728,"",-1,"K"],[295,"The Making of the President 1964","Theodore H. White",16,0,3,4.01,291,"",-1,"I"],[296,"The Kennedys","Peter Collier and David Horowitz",17,0,4,3.83,430,"",-1,"K"],[297,"Gloria and Joe","Axel Madsen",17,0,4,3.19,21,"",-1,"K"],[298,"Life with Rose Kennedy","Gibson",17,0,4,0,0,"",-1,"K"],[299,"Times to Remember","Rose Fitzgerald Kennedy",17,0,4,3.88,289,"",-1,"K"],[300,"Kathleen Kennedy","Lynne McTaggart",17,0,4,0,0,"",-1,"K"],[301,"Counselor: A Life at the Edge of History","Ted Sorensen",17,0,4,3.98,948,"",-1,"K"],[302,"John Kennedy","James MacGregor Burns",17,0,4,0,0,"",-1,"K"],[303,"Kennedy","Theodore Sorensen",17,0,4,4.12,692,"",-1,"K"],[304,"A Thousand Days: John F. Kennedy in the White House","Schlesinger (a second copy stands on the next Kennedy shelf, photo IMG_2334)",17,0,3,4.14,5270,"",-1,"K"],[305,"The Kennedy Tapes: Inside the White House During the Cuban Missile Crisis","May and Zelikow (this copy has an orange sale sticker; a second copy is in photo IMG_2334)",17,0,3,4.16,140,"",-1,"K"],[306,"Public Papers of the Presidents: John F. Kennedy, 1961","",17,0,1,0,0,"",3,"K"],[307,"Public Papers of the Presidents: John F. Kennedy, 1962","",17,0,1,0,0,"",3,"K"],[308,"Public Papers of the Presidents: John F. Kennedy, 1963","",17,0,1,0,0,"",3,"K"],[309,"The Gulag Archipelago","Aleksandr I. Solzhenitsyn",18,0,4,4.16,13147,"",-1,"H"],[310,"Latin for All Occasions","Henry Beard",18,0,4,3.89,244,"",-1,"Y"],[311,"Modern Book Collecting","Wilson",18,0,4,3.72,90,"",-1,"Y"],[312,"Stony the Road","Henry Louis Gates, Jr.",18,0,4,0,0,"",-1,"H"],[313,"Freethinkers","Susan Jacoby",18,0,4,4.05,3872,"",-1,"E"],[314,"Crimes Against Nature: How George W. Bush & His Corporate Pals Are Plundering the Country & Hijacking Our Democracy","Robert F. Kennedy, Jr.",18,0,4,4.08,381,"",-1,"O"],[315,"The Years of Lyndon Johnson: Means of Ascent","Robert A. Caro (lying on top of the row; a second copy stands on the Johnson shelf, photo IMG_2343)",19,0,4,4.23,14376,"",-1,"I"],[316,"JFK's Last Hundred [Days]","Thurston Clar[ke]",19,0,4,4.15,524,"",-1,"K"],[317,"The Kennedy Detail","[Gerald Blaine] (author hidden)",19,0,4,4.16,2702,"",-1,"K"],[318,"The Kennedy Tapes: Inside the White House During the Cuban Missile Crisis","May and Zelikow (second copy)",19,0,3,4.16,140,"",-1,"K"],[319,"A Thousand Days","Schlesinger (second copy)",19,0,3,4.14,5270,"",-1,"K"],[320,"The Death of a President","William [Manchester]",19,0,3,4.22,3426,"",-1,"K"],[321,"Report of the Warren Commission: The Assassination of President Kennedy","",19,0,2,3.35,684,"$15 to $40",-1,"K"],[322,"The Making of the President 1960","Theodore H. White",19,0,3,4.14,6293,"",-1,"K"],[323,"As We Remember Her (second copy; the first is in photo IMG_2312)","",19,0,4,4.07,60,"",-1,"K"],[324,"The Good S[…] (white spine with gold lettering)","rest hidden by a clock; possibly The Good Son",19,1,0,0,0,"",-1,"U"],[325,"PT 1[09]","Robert J. Donovan",19,0,4,3.73,596,"",-1,"K"],[326,"A Patriot's H[andbook]: Songs, Poems, Stories, [and Speeches] Celebrating the Lan[d We Love]","[Caroline Kennedy]",19,0,4,4.26,253,"",-1,"L"],[327,"[Pr]ince Cha[rming]","Wendy Leigh",19,0,4,0,0,"",-1,"K"],[328,"Mar[ina and Lee]","Priscilla Johnson McMillan",19,0,4,3.95,169,"",-1,"K"],[329,"A dark blue book with \"The B…\" and \"Jacquelin…\" on the spine","mostly hidden; possibly The Best-Loved Poems of Jacqueline Kennedy Onassis",19,1,0,0,0,"",-1,"U"],[330,"Chance and Circumstance: [The Draft,] the War and [the Vietna]m Generation","Baskir and Strauss",20,0,4,4.0,6,"",-1,"W"],[331,"The Little Book of Atheist Spirituality","André Comte-Sponville",20,0,4,3.83,962,"",-1,"E"],[332,"Mathematical Puzzles","Filipiak",20,0,4,0,0,"",-1,"Y"],[333,"War Letters","Andrew Carroll",20,0,4,4.15,824,"",-1,"W"],[334,"Robert Kennedy and His Times","Schlesinger (hardcover)",20,0,4,4.22,1926,"",-1,"K"],[335,"To Seek a N[ewer World]","Robert F. K[ennedy]",20,0,4,4.26,133,"",-1,"K"],[336,"Robert Ke[nnedy]: His Life","[Evan Thomas]",20,0,4,4.2,2815,"",-1,"K"],[337,"In Love with [Night]","[Ronald Steel]",20,0,4,3.41,64,"",-1,"K"],[338,"RFK: Colle[cted Speeches]","Edwin O. G[uthman]",20,0,4,0,0,"",-1,"K"],[339,"A paperback by Arthur M. Schlesinger, Jr.","title blurred; probably a paperback copy of Robert Kennedy and His Times",20,1,0,0,0,"",-1,"U"],[340,"In Retrospect","Robert S. McNamara",20,0,4,3.73,1816,"",-1,"W"],[341,"A dark spine at the right edge starting \"THE SEAG…\"","rest hidden",20,1,0,0,0,"",-1,"U"],[342,"U.S. Foreign Policy: Shield of the Republic","Lippmann",21,0,3,0,0,"",-1,"O"],[343,"Man & State","Berggrav",21,0,3,0,0,"",-1,"E"],[344,"The Algonquin Literary Quiz Book","Rubin",21,0,4,0,0,"",-1,"L"],[345,"The Air-Conditioned Nightmare","Henry Miller",21,0,2,3.84,2556,"$10 to $20 as a later printing; a 1945 first edition can bring $30 to $80, so check the copyright page",-1,"L"],[346,"The Hornes","Gail Lumet Buckley",21,0,4,0,0,"",-1,"B"],[347,"Whitehead's Metaphysics of Creativity","Rapp and Wiehl",21,0,2,0,0,"$20 to $40",-1,"E"],[348,"How to Read and Why","Harold Bloom",21,0,4,3.59,2185,"",-1,"L"],[349,"Du Bois: Writings (The Library of America)","",21,0,3,4.27,266,"",-1,"L"],[350,"Mathematical Tables from Handbook of Chemistry & Physics (old red cloth; held in the hand in photo IMG_2342)","",21,0,3,0,0,"",-1,"Y"],[351,"A black book behind this stack with \"[B]AY OF PIGS\" on the spine","rest of the title hidden (the same book shows at the edge of photo IMG_2343)",21,1,0,0,0,"",-1,"U"],[352,"The Great Rehearsal: The Making and Ratifying of the Constitution of the United States","[Carl Van D]oren",22,0,4,0,0,"",-1,"H"],[353,"Lone Star Rising","Robert Dallek",22,0,4,4.15,201,"",-1,"I"],[354,"The Years of Lyndon Johnson: Means of Ascent","[Robert A. Caro] (second copy)",22,0,4,4.23,14376,"",-1,"I"],[355,"Lyndon Johnson & the American Dream","Doris Kearns",22,0,4,3.83,2325,"",-1,"I"],[356,"The Vantage Point: Perspectives of the Presidency, 1963–1969","Lyndon Baines Johnson",22,0,4,3.59,73,"",-1,"I"],[357,"A White House Diary","Lady Bird Johnson",22,0,4,4.09,68,"",-1,"I"],[358,"[Cult]ural [Lite]racy: [What] Every [Ame]rican [Needs t]o Know","[E.D. Hir]sch, Jr.",22,0,4,3.63,1056,"",-1,"Y"],[359,"Remembering War","Keyssar and Pozner",23,0,4,0,0,"",-1,"W"],[360,"Fall from Grace","Shelley Ross",23,0,4,0,0,"",-1,"I"],[361,"Sleepwalking Through History","Haynes Johnson",23,0,4,3.91,234,"",-1,"I"],[362,"The Acting President","Bob Schieffer and Gary Paul Gates",23,0,4,3.26,27,"",-1,"I"],[363,"A book by Freidel, title starting \"Roo[sevelt …]\" (red jacket, back row)","rest hidden",23,1,0,0,0,"",-1,"R"],[364,"A book by Burns titled \"Roosevelt […]\" (grey and black jacket, back row)","rest hidden",23,1,0,0,0,"",-1,"R"],[365,"A book with Theodore Roosevelt's photograph on the spine, title starting \"The …\" (back row)","rest hidden",23,1,0,0,0,"",-1,"R"],[366,"The Crisis of the Old Order","Schlesinger (second copy, back row)",23,0,3,4.14,266,"",-1,"R"],[367,"Source Records of the Great War, Volume I: Causes","",24,0,1,0,0,"",0,"W"],[368,"Source Records of the Great War, Volume II: A.D. 1914","",24,0,1,0,0,"",0,"W"],[369,"Source Records of the Great War, Volume III: A.D. 1915","",24,0,1,0,0,"",0,"W"],[370,"Source Records of the Great War, Volume IV: A.D. 1916","",24,0,1,0,0,"",0,"W"],[371,"Source Records of the Great War, Volume V: A.D. 1917","",24,0,1,0,0,"",0,"W"],[372,"Source Records of the Great War, Volume VI: A.D. 1918","",24,0,1,0,0,"",0,"W"],[373,"Source Records of the Great War, Volume VII: A.D. 1919","",24,0,1,0,0,"",0,"W"],[374,"The Roosevelt I Knew","Frances Perkins (second copy)",25,0,1,3.95,38,"",2,"R"],[375,"Eleanor Roosevelt, Volume One: 1884–1933","Blanche Wiesen Cook",25,0,3,4.17,3854,"",-1,"R"],[376,"Eleanor Roosevelt, Volume One: 1884–1933","Blanche Wiesen Cook (second copy; both are visible in the same photo)",25,0,3,4.17,3854,"",-1,"R"],[377,"Eleanor and Franklin","Joseph P. Lash (leather, The Franklin Library)",25,0,2,4.24,2301,"$20 to $60 (leather, The Franklin Library); a signed copy is worth more",-1,"R"],[378,"Long Day's Journey into War: December 7, 1941","Stanley Weintraub",25,0,4,4.13,54,"",-1,"W"],[379,"All Against All: The Long Winter of 1933 and the Origins of the Second World War","Paul Jankowski",25,0,4,0,0,"",-1,"W"],[380,"Mila 18","Leon Uris",26,0,4,4.27,20476,"",-1,"F"],[381,"The Killing of the Peace","Alan Cranston",26,0,4,0,0,"",-1,"W"],[382,"The War Years, 1939–1945: Volume II of the Diaries & Letters of Harold Nicolson","edited by Nigel Nicolson",26,0,3,0,0,"",-1,"W"],[383,"Progress and Poverty","Henry George (second copy, brown cloth)",26,0,3,4.26,217,"",-1,"X"],[384,"The Glory and the Dream: A Narrative History of America, 1932–1972, Volume 1","William Manchester",26,0,3,4.42,1491,"",-1,"H"],[385,"The Glory and the Dream: A Narrative History of America, 1932–1972, Volume 2","William Manchester",26,0,3,4.42,1491,"",-1,"H"],[386,"100 Best True Stories of World War II","",27,0,3,0,0,"",-1,"W"],[387,"Crusade in Europe","Dwight D. Eisenhower",27,0,2,4.03,1025,"$15 to $40",-1,"W"],[388,"Frauen: German Women Recall the Third Reich","Alison Owings",27,0,4,4.03,207,"",-1,"W"],[389,"Dalton Trumbo: Blacklisted Hollywood Radical","Ceplair and Trumbo",27,0,4,0,0,"",-1,"B"],[390,"[Tokyo] Record","Tolischus (first word of the title hidden)",27,0,3,0,0,"",-1,"W"],[391,"A Soldier's Story","Bradley",27,0,3,4.05,863,"",-1,"W"],[392,"[At D]awn [We S]lept: [The Untold S]tory of [Pearl H]arbor","[Pr]ange (partly hidden behind the stack)",27,0,4,4.16,2649,"",-1,"W"],[393,"The Comfort Women","George Hicks",28,0,4,3.64,173,"",-1,"W"],[394,"The Chronicle of the Łódź Ghetto, 1941–1944","Dobroszycki",28,0,2,4.41,32,"$20 to $40",-1,"W"],[395,"Good Night Officially: The Pacific War Letters of a Destroyer Sailor","McBride",28,0,2,5.0,3,"$15 to $30",-1,"W"],[396,"The Road Not Taken: Edward Lansdale and the American Tragedy in Vietnam","Max Boot",28,0,4,0,0,"",-1,"W"],[397,"In Search of History","Theodore H. White",28,0,4,4.14,400,"",-1,"B"],[398,"Eleanor Roosevelt, Volume 2","Blanche [Wiesen Cook]",28,0,3,0,0,"",-1,"R"],[399,"The Best of Times: America in the Clinton Years","Haynes Johnson",29,0,4,0,0,"",-1,"I"],[400,"Walt Whitman: Out of the Cradle Endlessly Rocking","Consolo (Merrill)",29,0,4,0,0,"",-1,"L"],[401,"The Agenda","Bob Woodward",29,0,4,3.62,978,"",-1,"I"],[402,"The Hunting of the President","Joe Conason and Gene Lyons",29,0,4,3.99,166,"",-1,"I"],[403,"Citizen Soldiers","Stephen E. Ambrose",29,0,4,4.19,17160,"",-1,"W"],[404,"Mayday","Michael R. Beschloss (First Edition sticker)",29,0,3,3.97,92,"",-1,"H"],[405,"Washington Goes to War","David Brinkley",29,0,4,4.05,375,"",-1,"W"],[406,"Eichmann Interrogated","",29,0,4,0,0,"",-1,"W"],[407,"A white book behind the stack with \"STEPH…\" on the spine","rest hidden",29,1,0,0,0,"",-1,"U"],[408,"A book on the shelf below with \"Robert D. B…\" on the cover","rest hidden",29,1,0,0,0,"",-1,"U"],[409,"Abraham Lincoln: The Prairie Years, Volume II","Carl Sandburg (Sangamon Edition, volume 2)",30,0,3,0,0,"",-1,"C"],[410,"The Awakening","Kate Chopin (in a slipcase)",30,0,2,3.63,140316,"$20 to $40 (facsimile of the first edition, in a slipcase)",-1,"F"],[411,"The Disuniting of America","Schlesinger",30,0,4,3.47,308,"",-1,"O"],[412,"The Moon and Sixpence (in a slipcase)","",30,0,3,4.11,13440,"",-1,"F"],[413,"The Wild Blue","[Stephen] E. Ambrose",30,0,4,3.92,6897,"",-1,"W"],[414,"The Diary of a Young Girl","Anne Frank (Modern Library)",31,0,4,4.1,2082057,"",-1,"B"],[415,"Schindler's List","Thomas Keneally",31,0,4,4.34,114074,"",-1,"F"],[416,"Stronger Together","Hillary Clinton and Tim Kaine",31,0,4,3.55,253,"",-1,"O"],[417,"Memories of Anne Frank","Gold",31,0,4,4.18,6319,"",-1,"B"],[418,"Ordinary Men","Christopher R. Browning",31,0,4,4.05,7097,"",-1,"W"],[419,"Liebling: World War II Writings (The Library of America)","",31,0,3,0,0,"",-1,"W"],[420,"Washington: A Life","Ron Chernow",31,0,4,4.09,31761,"",-1,"I"],[421,"A red book whose spine reads \"… A Tribute to Our Parents & G[…]\"","main title hidden",31,1,0,0,0,"",-1,"U"],[422,"A large black book lying on top; only the words \"…Medal of Honor\" are visible","",32,1,0,0,0,"",-1,"U"],[423,"The Lincoln-Douglas Deba[tes]","",32,0,4,4.16,200,"",-1,"C"],[424,"The Approaching Fury: Voices of the Storm, 1820–1861","Oates",32,0,4,4.04,113,"",-1,"C"],[425,"A Shelf of Lincoln Books","",32,0,3,4.5,2,"",-1,"C"],[426,"Lincoln on Leadership","",32,0,4,4.11,4411,"",-1,"C"],[427,"Andersonville: The Las[t Depot]","William Marvel",32,0,3,3.85,94,"",-1,"C"],[428,"Dancing [Along] the De[adline]: The Andersonville Memoir of a Prisoner of the Confederacy","Ripple",32,0,3,0,0,"",-1,"C"],[429,"The Portable Abraham Lincoln (The Viking Portable Library)","",32,0,4,0,0,"",-1,"C"],[430,"[Team of Rivals]","Doris Kearns Goodwin (jacket with Lincoln's portrait; the title itself is not visible in the photo)",32,1,0,0,0,"",-1,"C"],[431,"Mexico","James A. Michener",32,0,4,3.72,3533,"",-1,"F"],[432,"A book by Turow (large red lettering)","title hidden",32,1,0,0,0,"",-1,"F"],[433,"Einstein: A Life in Science","Michael White and John Gribbin",32,0,4,3.86,172,"",-1,"B"],[434,"John Brown's Body","Stephen Vincent Benét (leather, The Franklin Library)",32,0,2,4.24,188,"$15 to $35 (leather, The Franklin Library)",-1,"P"],[435,"The Sandburg Treasury","",32,0,4,0,0,"",-1,"L"],[436,"An old red cloth book, \"[…] and Speeches of Abraham Lincoln\"","first words not readable",32,1,0,0,0,"",-1,"C"],[437,"Abraham Lincoln: His Path to the Presidency","Albert Shaw (A Cartoon History, volume 1)",33,0,2,0,0,"$25 to $50 for the two volumes together",-1,"C"],[438,"Abraham Lincoln: The Year of His Election","Albert Shaw (A Cartoon History, volume 2)",33,0,2,0,0,"$25 to $50 for the two volumes together",-1,"C"],[439,"Mozart","Marcia Davenport",33,0,4,3.94,502,"",-1,"B"],[440,"[A Week on th]e Concord and the Merrimack [Rivers]","Thoreau",33,0,4,4.23,1938,"",-1,"L"],[441,"[The] Living Land of Lin[coln] (partly visible at the edge)","",33,0,4,0,0,"",-1,"C"],[442,"For Love & Liberty: The Untold Civil War Story of Major Sullivan Ballou & His Famous Love Letter","",33,0,4,0,0,"",-1,"C"],[443,"Personal Memoirs","Ulysses S. Grant",33,0,4,4.15,3090,"",-1,"C"],[444,"Milton on Himself","Diekhoff",33,0,3,0,0,"",-1,"L"],[445,"The Sandburg Range","",33,0,3,0,0,"",-1,"L"],[446,"Carl Sandburg","Harry Golden",33,0,4,4.25,16,"",-1,"B"],[447,"Honey and Salt","Carl Sandburg",33,0,3,4.19,299,"",-1,"P"],[448,"The Man Who Killed Lincoln","Philip Van Doren Stern",33,0,3,0,0,"",-1,"F"],[449,"Wrestling with His Angel: The Political Life of Abraham Lincoln, 1849–1856","Sidney Blumenthal",33,0,4,3.97,30,"",-1,"C"],[450,"Through Blood & Fire","Nesbitt",34,0,4,0,0,"",-1,"C"],[451,"Lincoln's Devotional","",34,0,3,0,0,"",-1,"C"],[452,"The Brothers' War","Annette Tapert",34,0,4,0,0,"",-1,"C"],[453,"Lincoln on Democracy","Mario M. Cuomo and Harold Holzer",34,0,4,0,0,"",-1,"C"],[454,"This Terrible Sound: The Battle of Chickamauga","Cozzens",34,0,2,4.25,301,"$20 to $35",-1,"C"],[455,"Shiloh","Larry J. Daniel",34,0,4,3.73,124,"",-1,"C"],[456,"Chancellorsville: The Battle and Its Aftermath","Gallagher",34,0,3,3.93,28,"",-1,"C"],[457,"The War for the Union: The Improvised War, 1861–1862","Nevins",34,0,4,0,0,"",-1,"C"],[458,"A white book behind the stack with \"Monjo/G…\" on the spine","title hidden",34,1,0,0,0,"",-1,"U"],[459,"A book behind the stack with a title ending \"…RASS\"","rest hidden",34,1,0,0,0,"",-1,"U"],[460,"A blue book under the stack with \"…S PRESIDENTS\" on the spine","rest hidden",34,1,0,0,0,"",-1,"U"],[461,"The Way of All Flesh","Samuel Butler (Modern Library)",35,0,4,3.62,6863,"",-1,"F"],[462,"The Lincoln Reader","edited by Paul M. Angle",35,0,4,4.14,36,"",-1,"C"],[463,"Life of Lincoln, Volume I","Tarbell",35,0,2,0,0,"$20 to $40 for the two volumes together",-1,"C"],[464,"Life of Lincoln, Volume II","Tarbell",35,0,2,0,0,"$20 to $40 for the two volumes together",-1,"C"],[465,"Lamson of the Gettysburg","McPherson and McPherson",35,0,3,0,0,"",-1,"C"],[466,"In the Hands of Providence: Joshua L. Chamberlain & the American Civil War","Trulock",35,0,3,4.14,765,"",-1,"C"],[467,"Civil War Women","edited by Frank McSherry, Jr., Charles G. Waugh, and Martin Greenberg",35,0,4,3.51,35,"",-1,"C"],[468,"Dr. Sax","Jack Kerouac",35,0,4,3.42,2484,"",-1,"F"],[469,"The Good Years: From 1900 to the First World War","Walter Lord",35,0,4,3.99,123,"",-1,"H"],[470,"Soldier, Spy, Heroine","Debra Ann Pa[wlak] and [Che]ryl Bartlam [du B]ois (First Edition sticker)",36,0,3,0,0,"",-1,"C"],[471,"Conquering the Valley","Robert K. Krick (First Edition sticker)",36,0,2,3.97,36,"$15 to $30",-1,"C"],[472,"Marching Through Georgia","Lee Kennett (First Edition sticker)",36,0,3,3.88,42,"",-1,"C"],[473,"Chancellorsville","Sears",36,0,4,4.19,1449,"",-1,"C"],[474,"Ashes of Glory","Ernest B. Furgurson (First Edition sticker)",36,0,3,4.1,59,"",-1,"C"],[475,"The Living Lincoln","Angle and Miers",36,0,4,0,0,"",-1,"C"],[476,"The Coming Fury","Bruce Catton (The Centennial History of the Civil War)",36,0,4,4.29,2016,"",-1,"C"],[477,"The First President Johnson","Thomas",36,0,4,0,0,"",-1,"I"],[478,"Battle Cry of Freedom: The Civil War Era (paperback, standing behind two bottles)","",36,0,4,4.32,20852,"",-1,"C"],[479,"A grey hardcover behind the bottles, spine starting \"Mic…\"","rest hidden",36,1,0,0,0,"",-1,"U"],[480,"The Black and Tans (First Edition sticker)","",37,0,3,3.31,51,"",-1,"H"],[481,"Blood, Sweat and Tears","Winston Churchill",37,0,2,0,0,"$15 to $50, depending on the printing and the dust jacket",-1,"W"],[482,"Another volume of the Harold Nicolson diaries (green jacket) on the shelf above","volume not readable",37,1,0,0,0,"",-1,"W"],[483,"Walt Whitman's America","David S. Reynolds",37,0,4,4.18,354,"",-1,"B"],[484,"BuckyWorks: Buckminster Fuller's Ideas for Today","Baldwin",37,0,4,0,0,"",-1,"A"],[485,"Americans and the California Dream, 1850–1915","Kevin Starr",37,0,3,3.96,119,"",-1,"Q"],[486,"Golden Dreams","Starr",37,0,3,4.08,109,"",-1,"Q"],[487,"Fires in the Dark","Kay Redfield Jamison",37,0,4,0,0,"",-1,"M"],[488,"Churchill and Secret Service","Stafford",37,0,4,0,0,"",-1,"W"],[489,"Margaret Mead: A Life","Jane Howard",37,0,4,0,0,"",-1,"B"],[490,"Margaret Mead and Ruth Bene[dict …]","rest of the title hidden by glare",37,1,0,0,0,"",-1,"B"],[491,"The Illustrated Rise & Fall of the British Empire","",37,0,4,0,0,"",-1,"H"],[492,"A Man of Destiny: Winston Churchill","",37,0,4,0,0,"",-1,"B"],[493,"Family","Margaret Mead and Ken Heyman",37,0,3,4.2,5,"",-1,"M"],[494,"Mark Twain: The Bachelor Years","Margaret Sanborn",37,0,4,0,0,"",-1,"B"],[495,"Trinity","Leon Uris (leather, The Franklin Library)",37,0,2,4.23,17212,"$25 to $40 (leather, The Franklin Library)",-1,"F"],[496,"Exodus","Leon Uris",37,0,4,4.33,80154,"",-1,"F"],[497,"The Mysterious Stranger and Other Stories","Twain (Dover)",37,0,4,4.05,1306,"",-1,"F"],[498,"The War Prayer","Mark Twain",37,0,4,4.44,1419,"",-1,"L"],[499,"Man Is the Only Animal That Blushes","Mark Twain",37,0,4,3.91,11,"",-1,"L"],[500,"Artemus Ward: His Book","",37,0,3,3.0,1,"",-1,"L"]],"groups":[["Source Records of the Great War, Volumes I to VII (complete 7-volume set)","Estimate: about $75 to $200 for the complete set. Single volumes sell for about $10 to $30. One dealer asks about $500 for a set in its original shipping box, which is the top of the range."],["Harry Potter, 8 books — J.K. Rowling (6 hardcovers, 2 paperbacks)","Later printings are common: about $5 to $15 each. A first printing of the 1998 hardcover of Sorcerer's Stone is worth far more. Check the copyright page: a first printing says \"First American edition, October 1998\" and its line of numbers ends in 1."],["The Roosevelt I Knew — Frances Perkins (2 copies)","A 1946 first printing in its dust jacket is offered by dealers at about $40 to $225. Later printings: about $12 to $40. Check the copyright page of both copies."],["Public Papers of the Presidents: John F. Kennedy, 1961, 1962 and 1963 (3 volumes)","Estimate: about $75 to $100 for the three volumes together, or about $25 to $40 each."],["School yearbooks (6): Van Nuys High School 1979, 1980, 1981, 1983 and 1985; Robert A. Millikan Junior High School 1978","Old yearbooks often sell for about $25 to $75 each. There were no listings for these exact years, so this is a general estimate. The family may prefer to keep them."]],"genres":[["Fiction & literature",[["F","Novels & stories"],["J","Harry Potter & children's"],["P","Poetry & plays"],["L","Essays & literary"],["N","Christmas"]]],["History",[["C","Lincoln & the Civil War"],["W","World wars & military"],["H","American & world history"],["Q","California & Los Angeles"]]],["Presidents & politics",[["K","The Kennedys"],["R","The Roosevelts"],["I","Other presidents"],["O","Politics & society"],["V","Women's lives & feminism"]]],["Lives & ideas",[["B","Biography & memoir"],["E","Religion & philosophy"],["X","Business & money"],["S","Sports"]]],["Home & interests",[["G","Gardens, birds & nature"],["D","Antiques, jewelry & crafts"],["A","Art, music & design"],["T","Travel & family roots"],["M","Health, home & manners"]]],["Everything else",[["Y","Reference & puzzles"],["Z","Yearbooks & directories"],["U","Couldn't identify"]]]]};
@@ -174,144 +106,107 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[łŁ]/g, 'l').replace(/[’'‘\[\]]/g, '').toLowerCase();
 const sortKey = (t) => plain(t).replace(/[^a-z0-9 ]/g, '').trim().replace(/^(the|a|an) /, '');
-const PRICES = [[1, 'Check first'], [2, '$20 to $50'], [3, '$10 to $20'], [4, 'Under $10'], [0, 'Not priced']];
-const PRICE = Object.fromEntries(PRICES);
-const RATINGS = [['4', '4 and up'], ['3.5', '3.5 to 4'], ['0', 'Under 3.5'], ['none', 'Not rated']];
-const GENRES = DATA.genres.flatMap((g) => g[1]);
-const GENRE = Object.fromEntries(GENRES);
-const ORDER = Object.fromEntries(GENRES.map((g, i) => [g[0], i]));
-const BOOKS = DATA.books.map((b) => {
-  const rating = b[7] >= 25 ? b[6] : 0;
-  return { n: b[0], title: b[1], author: b[2], shelf: b[3], hidden: b[4], price: b[5], avg: b[6], count: b[7], est: b[8], group: b[9], genre: b[10],
-    rating, band: !rating ? 'none' : rating >= 4 ? '4' : rating >= 3.5 ? '3.5' : '0', key: sortKey(b[1]), find: plain(b[1] + ' ' + b[2]) };
-});
-const byTitle = (a, b) => a.hidden - b.hidden || (a.key < b.key ? -1 : a.key > b.key ? 1 : a.n - b.n);
-const rank = (b) => b.price || 5;
-const SORTS = {
-  genre: (a, b) => ORDER[a.genre] - ORDER[b.genre] || byTitle(a, b),
-  title: byTitle,
-  price: (a, b) => rank(a) - rank(b) || byTitle(a, b),
-  rating: (a, b) => b.rating - a.rating || b.count - a.count || byTitle(a, b)
-};
-const STEP = 50;
-const FILTERS = [
-  ['price', 'Price guess', [['', PRICES]]],
-  ['band', 'Reader rating', [['', RATINGS]]],
-  ['genre', 'Genre', DATA.genres]
-];
-const picks = { genre: new Set(), price: new Set(), band: new Set() };
-let limit = STEP, open = null;
-
-$('filters').innerHTML = FILTERS.map(([kind, name, groups]) => `<div class="f" role="group" aria-label="${name}"><h2>${name}</h2>` + groups.map(([g, items]) => {
-  const btns = items.map(([id, label]) => `<button type="button" class="${kind === 'genre' ? 'g' : 'pill'}" data-kind="${kind}" data-id="${id}"><span>${esc(label)}</span><span class="n"></span></button>`).join('');
-  return kind === 'genre' ? `<p class="grp">${esc(g)}</p>${btns}` : `<div class="pills">${btns}</div>`;
-}).join('') + '</div>').join('');
-const boxes = [...document.querySelectorAll('#filters button')];
-
-// Split each printed title into a clear name, a subtitle and leftover notes.
 const bare = (s) => s.replace(/[\[\]]/g, '').replace(/\s+/g, ' ').trim();
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const lift = (s, keep) => {
   const m = s.match(/^(.*\S)\s*\(([^()]*)\)$/);
   return m && !(keep && keep.test(m[2])) ? [m[1], m[2]] : [s, ''];
 };
-BOOKS.forEach((b) => {
-  const [t, n1] = lift(b.title, /^(Year|Vol)/), [a, n2] = lift(b.author);
-  const cutAt = t.indexOf(': ');
-  b.name = bare(cutAt > 0 ? t.slice(0, cutAt) : t);
-  b.subtitle = cutAt > 0 ? bare(t.slice(cutAt + 2)) : '';
-  b.by = bare(a);
-  b.notes = [n1, n2].filter(Boolean).map((x) => x[0].toUpperCase() + x.slice(1)).join('. ');
-  b.filled = /\[/.test(b.title);
+const PRICE = { 0: 'Not priced', 1: 'Worth checking', 2: '$20 to $50', 3: '$10 to $20', 4: 'Under $10' };
+const GENRES = DATA.genres.flatMap((g) => g[1]);
+const GENRE = Object.fromEntries(GENRES);
+const RANK = Object.fromEntries(GENRES.map((g, i) => [g[0], i]));
+const BOOKS = DATA.books.map(([n, title, author, shelf, hidden, price, avg, count, est, group, genre]) => {
+  const rating = count >= 25 ? avg : 0;
+  const [t, n1] = lift(title, /^(Year|Vol)/), [a, n2] = lift(author);
+  const at = t.indexOf(': ');
+  return { n, title, shelf, hidden, price, avg, count, est, group, genre, rating,
+    band: !rating ? 'none' : rating >= 4 ? '4' : rating >= 3.5 ? '3.5' : '0',
+    name: bare(at > 0 ? t.slice(0, at + 1) : t), rest: at > 0 ? bare(t.slice(at + 2)) : '', by: bare(a),
+    note: [n1, n2].filter(Boolean).map(cap).join('. '), filled: /\[/.test(title),
+    key: sortKey(title), find: plain(title + ' ' + author) };
 });
+const byTitle = (a, b) => a.hidden - b.hidden || (a.key < b.key ? -1 : a.key > b.key ? 1 : a.n - b.n);
+const ORDER = {
+  genre: (a, b) => RANK[a.genre] - RANK[b.genre] || byTitle(a, b),
+  title: byTitle,
+  price: (a, b) => (a.price || 5) - (b.price || 5) || byTitle(a, b),
+  rating: (a, b) => b.rating - a.rating || b.count - a.count || byTitle(a, b)
+};
+const STEP = 50;
+let limit = STEP, open = null;
 
-const words = () => plain($('q').value).split(/\s+/).filter(Boolean);
-const match = (b, w, skip) => w.every((x) => b.find.includes(x)) && Object.keys(picks).every((k) => k === skip || !picks[k].size || picks[k].has(String(b[k])));
+$('nav').innerHTML = `<button type="button" data-g=""><span>All books</span><span></span></button>` + DATA.genres.map(([head, items]) =>
+  `<p>${esc(head)}</p>` + items.map(([id, name]) => `<button type="button" data-g="${id}"><span>${esc(name)}</span><span></span></button>`).join('')).join('');
+$('genre').innerHTML = '<option value="">All genres</option>' + DATA.genres.map(([head, items]) =>
+  `<optgroup label="${esc(head)}">` + items.map(([id, name]) => `<option value="${id}">${esc(name)}</option>`).join('') + '</optgroup>').join('');
 
-// Books that share a main title keep the whole title, so they can be told apart.
-const subs = {};
-BOOKS.forEach((b) => (subs[b.name] = subs[b.name] || new Set()).add(b.subtitle));
-BOOKS.forEach((b) => { if (b.subtitle && subs[b.name].size > 1) b.full = b.name + ': ' + b.subtitle; });
-BOOKS.forEach((b) => { if (b.full) { b.name = b.full; b.subtitle = ''; } });
-
-function facts(b) {
+function details(b) {
   const f = [], shelf = DATA.shelves[b.shelf];
-  if (b.price === 1) f.push(['Worth checking', DATA.groups[b.group][1], 1]);
-  else if (b.est) f.push(['Price guess', b.est[0].toUpperCase() + b.est.slice(1), 1]);
-  if (b.hidden) f.push(['Partly hidden in the photo', 'Check this one on the shelf.']);
-  else if (b.filled) f.push(['Printed title', b.title + '. The part in brackets was hidden in the photo and filled in.', 1]);
-  if (b.notes) f.push(['Note', b.notes, 1]);
-  f.push(['Where it is', shelf.name], [shelf.photos.length > 1 ? 'Photos' : 'Photo', shelf.photos.map((p) => 'IMG_' + p).join(', ')]);
-  if (b.count) f.push(['Reader rating', b.avg.toFixed(2) + ' from ' + b.count.toLocaleString('en-US') + (b.count === 1 ? ' reader' : ' readers')]);
+  if (b.price === 1) f.push(['Worth checking', DATA.groups[b.group][1]]);
+  else if (b.est || value(b) !== PRICE[b.price]) f.push(['Price', b.est ? cap(b.est) : PRICE[b.price]]);
+  if (b.count) f.push(['Rating', b.avg.toFixed(2) + ', from ' + b.count.toLocaleString('en-US') + (b.count === 1 ? ' reader' : ' readers')]);
+  if (b.hidden) f.push(['Hard to read', 'Part of the spine was hidden in the photo. Check this one on the shelf.']);
+  else if (b.filled) f.push(['On the spine', b.title + ' (the part in brackets was hidden in the photo)']);
+  if (b.note) f.push(['Note', b.note]);
   if ($('sort').value !== 'genre') f.push(['Genre', GENRE[b.genre]]);
-  f.push(['Number on the list', b.n]);
-  return '<dl>' + f.map(([k, v, w]) => `<div${w ? ' class="wide"' : ''}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>';
+  f.push(['Shelf', shelf.name], [shelf.photos.length > 1 ? 'Photos' : 'Photo', shelf.photos.map((p) => 'IMG_' + p).join(', ')], ['Number', b.n]);
+  return '<dl>' + f.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('') + '</dl>';
 }
-const STAR = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z"/></svg>';
-const CHEV = '<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg>';
+// One value beside a title: the rating when that is what you asked about, otherwise a price worth noticing.
+function value(b) {
+  if ($('sort').value === 'rating' || $('band').value) return b.rating ? b.rating.toFixed(2) : '';
+  return b.price > 0 && (b.price < 4 || $('sort').value === 'price') ? PRICE[b.price] : '';
+}
 function row(b) {
-  const by = b.by || ($('sort').value === 'genre' ? '' : GENRE[b.genre]);
-  return `<li><button type="button" class="book" data-n="${b.n}" aria-expanded="${open === b.n}"><span class="name"><b>${esc(b.name)}</b>${b.subtitle ? `<em>${esc(b.subtitle)}</em>` : ''}${by ? `<span>${esc(by)}</span>` : ''}` +
-    `<span class="meta">${b.price ? `<span class="price p${b.price}"><i>${b.price === 1 ? 'Check this one first' : PRICE[b.price]}</i></span>` : ''}${b.rating ? `<span class="star">${STAR}${b.rating.toFixed(2)} out of 5</span>` : ''}</span></span>${CHEV}</button>${open === b.n ? facts(b) : ''}</li>`;
+  const on = open === b.n;
+  return `<li><button type="button" class="book" data-n="${b.n}" aria-expanded="${on}"><span class="t"><b>${esc(b.name)}</b>${b.rest ? ' ' + esc(b.rest) : ''}</span>` +
+    `<span class="v">${value(b)}</span><span class="s" aria-hidden="true">${on ? '−' : '+'}</span>${b.by ? `<span class="by">${esc(b.by)}</span>` : ''}</button>${on ? details(b) : ''}</li>`;
 }
-const table = (list) => `<ul>${list.map(row).join('')}</ul>`;
-
 function draw() {
-  const w = words(), list = BOOKS.filter((b) => match(b, w)).sort(SORTS[$('sort').value]);
-  const shown = list.slice(0, limit), left = list.length - shown.length;
-  const picked = Object.values(picks).reduce((a, s) => a + s.size, 0);
-  const pools = Object.fromEntries(Object.keys(picks).map((k) => [k, BOOKS.filter((b) => match(b, w, k))]));
-  boxes.forEach((x) => {
-    const { kind, id } = x.dataset;
-    const on = picks[kind].has(id), n = pools[kind].filter((b) => String(b[kind]) === id).length;
-    x.setAttribute('aria-pressed', on);
-    x.classList.toggle('on', on);
-    x.classList.toggle('none', !on && !n);
-    x.lastChild.textContent = n;
+  const words = plain($('q').value).split(/\s+/).filter(Boolean);
+  const price = $('price').value, band = $('band').value, genre = $('genre').value;
+  const pool = BOOKS.filter((b) => words.every((w) => b.find.includes(w)) && (!price || String(b.price) === price) && (!band || b.band === band));
+  const list = pool.filter((b) => !genre || b.genre === genre).sort(ORDER[$('sort').value]);
+  const shown = list.slice(0, limit);
+  document.querySelectorAll('nav button').forEach((x) => {
+    x.setAttribute('aria-current', x.dataset.g === genre);
+    x.lastChild.textContent = x.dataset.g ? pool.filter((b) => b.genre === x.dataset.g).length : pool.length;
   });
-  $('count').textContent = list.length + (list.length === 1 ? ' book' : ' books');
-  $('clear').hidden = !picked && !$('q').value;
-  const showing = $('filters').classList.contains('show');
-  $('fbtn').textContent = showing ? 'Show the books' : picked ? `Filters (${picked})` : 'Filter by genre, price or rating';
-  $('fbtn').setAttribute('aria-expanded', showing);
-  $('list').innerHTML = !list.length ? "<p class=\"empty\">No books match. Try fewer filters, or just the author's last name.</p>"
-    : $('sort').value !== 'genre' ? table(shown)
-    : GENRES.map(([id, name]) => {
-        const mine = shown.filter((b) => b.genre === id);
-        return mine.length ? `<section><h2>${esc(name)} <span>${list.filter((b) => b.genre === id).length}</span></h2>${table(mine)}</section>` : '';
-      }).join('');
-  $('more').hidden = !left;
-  $('next').textContent = `Show ${Math.min(STEP, left)} more`;
+  $('count').textContent = list.length ? list.length + (list.length === 1 ? ' book' : ' books') : 'No books match. Try just the last name of the author.';
+  $('clear').hidden = !(genre || price || band || words.length);
+  const groups = $('sort').value === 'genre' ? GENRES.map(([id, name]) => [name, shown.filter((b) => b.genre === id)])
+    : [[genre ? GENRE[genre] : $('sort').selectedOptions[0].textContent, shown]];
+  $('list').innerHTML = groups.filter((g) => g[1].length).map(([name, books]) => `<section><h2>${esc(name)}</h2><ul>${books.map(row).join('')}</ul></section>`).join('');
+  $('next').hidden = shown.length === list.length;
 }
 const reset = () => { limit = STEP; open = null; draw(); };
-
 $('q').addEventListener('input', reset);
-$('sort').addEventListener('change', reset);
-$('filters').addEventListener('click', (e) => {
+['genre', 'price', 'band', 'sort'].forEach((id) => $(id).addEventListener('change', reset));
+$('nav').addEventListener('click', (e) => {
   const x = e.target.closest('button');
   if (!x) return;
-  const { kind, id } = x.dataset;
-  picks[kind].has(id) ? picks[kind].delete(id) : picks[kind].add(id);
+  $('genre').value = x.dataset.g;
   reset();
+  if ($('main').getBoundingClientRect().top < 0) $('main').scrollIntoView();
 });
-$('clear').addEventListener('click', () => { $('q').value = ''; Object.values(picks).forEach((s) => s.clear()); reset(); $('q').focus(); });
+$('clear').addEventListener('click', () => { ['q', 'genre', 'price', 'band'].forEach((id) => { $(id).value = ''; }); reset(); $('q').focus({ preventScroll: true }); });
 $('next').addEventListener('click', () => { limit += STEP; draw(); });
-$('all').addEventListener('click', () => { limit = BOOKS.length; draw(); });
-$('fbtn').addEventListener('click', () => { $('filters').classList.toggle('show'); draw(); });
 $('list').addEventListener('click', (e) => {
-  const b = e.target.closest('.book');
-  if (!b) return;
-  const n = Number(b.dataset.n);
+  const x = e.target.closest('.book');
+  if (!x) return;
+  const n = Number(x.dataset.n);
   open = open === n ? null : n;
   draw();
   document.querySelector(`.book[data-n="${n}"]`).focus({ preventScroll: true });
 });
-const setBig = (on) => {
-  document.documentElement.classList.toggle('big', on);
-  $('big').textContent = on ? 'Normal text' : 'Even bigger text';
-  try { localStorage.setItem('big', on ? '1' : ''); } catch {}
+const setLarge = (on) => {
+  document.documentElement.classList.toggle('large', on);
+  $('large').textContent = on ? 'Smaller text' : 'Larger text';
+  try { localStorage.setItem('large', on ? '1' : ''); } catch {}
 };
-$('big').addEventListener('click', () => setBig(!document.documentElement.classList.contains('big')));
-try { if (localStorage.getItem('big')) setBig(true); } catch {}
+$('large').addEventListener('click', () => setLarge(!document.documentElement.classList.contains('large')));
+try { if (localStorage.getItem('large')) setLarge(true); } catch {}
 draw();
 </script>
 </body>
